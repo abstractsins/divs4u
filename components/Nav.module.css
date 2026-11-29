@@ -28,6 +28,16 @@
   display: none;
 }
 
+.navLink {
+  border: 1px solid transparent;
+}
+
+.navLinkActive {
+  color: lightcyan;
+  border-color: var(--color-teal);
+  background-color: var(--color-slate);
+}
+
 .hamburgerContainer {
   display: flex;
   align-items: center;
@@ -118,6 +128,10 @@
     margin: 15px;
     border: 2px solid var(--color-slate);
     text-align: center;
+  }
+
+  .mobileNavOverlay .navLinkActive {
+    border-color: var(--color-teal);
   }
 
   .navMobile.hidden {

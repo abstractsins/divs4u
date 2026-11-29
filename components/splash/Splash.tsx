@@ -8,7 +8,7 @@ import styles from "./Splash.module.css";
 import InstructionTitle from "./InstructionTitle";
 
 import { useInViewport } from "@/hooks/useInViewport";
-import { getFirstMainContentSectionId } from "@/constants";
+import { getFirstMainContentSectionId, Sections } from "@/constants";
 // import { useRouter } from 'next/router';
 
 export default function Splash() {
@@ -95,7 +95,7 @@ export default function Splash() {
 
   return (
     <>
-      <div className={styles.splashContainer}>
+      <div id={Sections.Hero} className={styles.splashContainer}>
         <div className={`flex items-center ${styles.toggleName}`}>
           <PowerToggle handleToggle={handleToggle} checked={isToggled} />
           {(hasBooted || isPowerOn) && <BootName isPowerOn={isPowerOn} />}
