@@ -1,30 +1,30 @@
-.boot-wrap {
+.bootWrap {
   margin: 5vh;
 }
 
-.boot-line {
+.bootLine {
   white-space: nowrap;
 }
 
-.name-first-line,
-.name-second-line {
+.nameFirstLine,
+.nameSecondLine {
   display: inline;
 }
 
-.name-separator {
+.nameSeparator {
   display: inline;
 }
 
 /* when powerOff, trigger shutdown on letters & cursor */
-.off .boot-letter {
+.off .bootLetter {
   animation: powerDown 1400ms steps(24, end) forwards !important;
 }
 
-.off .boot-cursor {
+.off .bootCursor {
   animation: cursorOut 280ms linear forwards !important;
 }
 
-.boot-letter {
+.bootLetter {
   font-size: clamp(1.6rem, 8vw, 4.8rem);
   line-height: 0.9;
   letter-spacing: 0.06em;
@@ -138,7 +138,7 @@
 }
 
 /* cursor (sized explicitly to match your max text size) */
-.boot-cursor {
+.bootCursor {
   display: inline-block;
   font-size: 4.8rem;
   margin-left: 0.12ch;
@@ -227,76 +227,76 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .boot-letter {
+  .bootLetter {
     animation: none;
     color: #7cff7c;
     opacity: 1;
     text-shadow: none;
   }
 
-  .boot-cursor {
+  .bootCursor {
     animation: none;
     opacity: 1;
   }
 }
 
 @media screen and (max-width: 1800px) {
-  .boot-letter {
+  .bootLetter {
     font-size: 4rem;
   }
 
-  .boot-cursor {
+  .bootCursor {
     font-size: 4rem;
   }
 }
 
 @media screen and (max-width: 1300px) {
-  .boot-letter {
+  .bootLetter {
     font-size: 3.5rem;
   }
 
-  .boot-cursor {
+  .bootCursor {
     font-size: 3.5rem;
   }
 }
 
 @media screen and (max-width: 1200px) {
-  .boot-letter {
+  .bootLetter {
     font-size: 32pt;
   }
 
-  .boot-cursor {
+  .bootCursor {
     font-size: 32pt;
   }
 }
 
 @media (max-width: 768px) {
-  .boot-wrap {
+  .bootWrap {
     margin: 1rem;
   }
 
-  .boot-line {
+  .bootLine {
     display: flex;
     flex-direction: column;
     white-space: normal;
     gap: 1rem;
   }
 
-  .name-separator {
+  .nameSeparator {
     display: none;
   }
 
-  .name-second-line {
+  .nameSecondLine {
     display: block;
     line-height: 1;
   }
 
-  .boot-letter {
+  .bootLetter {
     font-size: clamp(1.1rem, 6.6vw, 1.8rem);
     letter-spacing: 0.04em;
   }
 
-  .boot-cursor {
+  .bootCursor {
     font-size: clamp(1.1rem, 6.6vw, 1.8rem);
     margin-left: 0.08ch;
   }

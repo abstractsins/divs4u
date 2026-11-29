@@ -18,6 +18,12 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
+## Site section blueprint
+
+Navigation links, rendered sections, and Enter/Shift+Enter section navigation are all driven by `siteSectionBlueprint` in `constants.ts`.
+
+If you want to turn a section on/off, comment/uncomment that section entry in the blueprint (for example the `Projects` entry).
+
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
 ## Learn More

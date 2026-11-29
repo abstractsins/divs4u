@@ -17,7 +17,7 @@ import { Sections } from "@/constants";
 gsap.registerPlugin(ScrollTrigger);
 
 export default function About() {
-  useEnterToNext(Sections.Contact, Sections.About, Sections.Projects);
+  useEnterToNext(Sections.About);
 
   const [typeOn, setTypeOn] = useState(false);
   const boxRef = useRef<HTMLDivElement>(null);
@@ -34,23 +34,22 @@ export default function About() {
   }, []);
 
   return (
-    <section id={Sections.About} className={styles["about-container"]}>
-      <h2 className={`${styles["section-title"]}`}>About</h2>
-      <div className={styles["about-body"]}>
-        <div className={`bio-left ${styles["bio-left"]}`}>
+    <section id={Sections.About} className={styles.aboutContainer}>
+      <div className={styles.aboutBody}>
+        <div className={styles.bioLeft}>
           <div
             id="bio-pic"
-            className={`about-fade image-container ${styles["bio-pic"]}`}
+            className={`about-fade-animation ${styles.bioPic}`}
           ></div>
 
           <div ref={boxRef}>
             <TypeBox active={typeOn} data={strings.about.typeBoxSkills} />
           </div>
         </div>
-        <div className={`bio-right ${styles["bio-right"]}`}>
+        <div className={styles.bioRight}>
           <div
             id="about-text-container"
-            className={`about-fade ${styles["about-text-container"]} text-3xl`}
+            className={`${styles.aboutTextContainer}`}
           >
             <AboutBio />
           </div>

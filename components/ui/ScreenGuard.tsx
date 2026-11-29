@@ -1,5 +1,5 @@
-import styles from './ScreenGuard.module.css';
+import styles from "./ScreenGuard.module.css";
 
 export default function ScreenGuard() {
-    return <div className={styles["screen-guard"]}></div>
+  return <div className={styles.screenGuard}></div>;
 }

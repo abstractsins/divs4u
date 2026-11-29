@@ -14,12 +14,12 @@ export default function InstructionTitle({ onActivate }: Props) {
   }, []);
 
   return (
-    <div className={styles["instruction-wrapper"]}>
+    <div className={styles.instructionWrapper}>
       {isReady && (
         <>
           {/* DESKTOP */}
           <span
-            className={`font-title ${styles["sub"]} ${styles["command"]} ${styles["commandDesktop"]}`}
+            className={`font-title ${styles.sub} ${styles.command} ${styles.commandDesktop}`}
           >
             Press ENTER to Continue
           </span>
@@ -27,7 +27,7 @@ export default function InstructionTitle({ onActivate }: Props) {
           {/* MOBILE */}
           <button
             type="button"
-            className={`font-title ${styles["sub"]} ${styles["command"]} ${styles["commandMobile"]} ${styles["commandTrigger"]}`}
+            className={`font-title ${styles.sub} ${styles.command} ${styles.commandMobile} ${styles.commandTrigger}`}
             aria-label="Scroll down"
             onClick={onActivate}
           >

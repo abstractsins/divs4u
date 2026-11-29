@@ -1,5 +1,6 @@
 "use client";
 import { useEffect } from "react";
+import { getEnterNavigationTargets, Sections } from "@/constants";
 
 function getHeaderOffset() {
   // account for sticky header height if you set --height-header in CSS
@@ -10,15 +11,13 @@ function getHeaderOffset() {
   return `-${parseFloat(v) || 0}px 0px 0px 0px`;
 }
 
-export function useEnterToNext(
-  prevId: string,
-  currentId: string,
-  nextId: string,
-  threshold = 0.25,
-) {
+export function useEnterToNext(currentId: Sections, threshold = 0.25) {
   useEffect(() => {
     const section = document.getElementById(currentId);
     if (!section) return;
+
+    const { prevId, nextId } = getEnterNavigationTargets(currentId);
+    if (!prevId && !nextId) return;
 
     let active = false;
 
@@ -63,5 +62,5 @@ export function useEnterToNext(
       io.disconnect();
       ac.abort();
     };
-  }, [prevId, currentId, nextId, threshold]);
+  }, [currentId, threshold]);
 }

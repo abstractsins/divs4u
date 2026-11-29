@@ -1,22 +1,22 @@
-.main-content {
+.mainContent {
   min-height: 100vh;
   min-height: 100dvh;
 }
 
-.about-container {
+.aboutContainer {
   display: flex;
   flex-direction: column;
   height: 100%;
   height: calc(100dvh - var(--height-nav-desktop));
 }
 
-.section-title {
+.sectionTitle {
   position: absolute;
   font-size: 24pt;
 }
 
 @media (max-width: 1400px) {
-  .section-title {
+  .sectionTitle {
     writing-mode: vertical-rl;
     text-orientation: mixed;
     margin-top: 2rem;
@@ -25,12 +25,12 @@
 }
 
 @media (max-width: 1250px) {
-  .section-title {
+  .sectionTitle {
     font-size: 18px;
   }
 }
 
-.about-body {
+.aboutBody {
   display: flex;
   justify-content: space-evenly;
   align-items: center;
@@ -38,25 +38,24 @@
   min-height: calc(100vh - var(--height-nav-desktop));
 }
 
-.bio-left {
+.bioLeft {
   /* background-color: #171717; */
-  margin: 2vh 0;
+  flex-direction: column;
+  justify-content: space-between;
   padding: 5vh 2vw;
   display: flex;
-  flex-direction: column;
-  justify-content: center;
   align-items: center;
   height: 100%;
   border-radius: 20px;
 }
 
-.bio-right {
+.bioRight {
   display: flex;
   align-items: center;
   height: 100%;
 }
 
-.bio-pic {
+.bioPic {
   background: url("/images/bio-pic.webp") center / cover no-repeat;
   background-position-y: -40px;
   width: clamp(100px, 25vw, 400px);
@@ -66,7 +65,7 @@
   flex: 0 0 auto;
 }
 
-.about-text-container {
+.aboutTextContainer {
   /* background-color: transparent; */
   border: 1px solid transparent;
   border: 3px solid var(--color-teal);
@@ -76,7 +75,7 @@
   padding: 2vh 1vw;
 }
 
-.projects-body {
+.projectsBody {
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -84,7 +83,7 @@
   padding: 2vh 0;
 }
 
-.minor-row {
+.minorRow {
   display: flex;
   /* background-color: var(--color-dusk); */
   border-radius: 20px;
@@ -103,7 +102,7 @@
   }
 }
 
-.contact-body {
+.contactBody {
   display: flex;
   /* flex-direction: column; */
   justify-content: center;
@@ -114,7 +113,7 @@
 }
 
 @media (max-width: 768px) {
-  .bio-pic {
+  .bioPic {
     margin-inline: auto;
   }
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, type ReactNode } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -10,17 +10,29 @@ import About from "./sections/About";
 import Projects from "./sections/Projects";
 import Contact from "./sections/Contact";
 import Footer from "./Footer";
+import { mainContentSectionBlueprint, Sections } from "@/constants";
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function MainContent() {
+  const sectionComponents: Record<Sections, ReactNode> = {
+    [Sections.Hero]: null,
+    [Sections.About]: <About key={Sections.About} />,
+    [Sections.Projects]: <Projects key={Sections.Projects} />,
+    [Sections.Contact]: <Contact key={Sections.Contact} />,
+  };
+
   // GSAP Animation
   useEffect(() => {
     const ctx = gsap.context(() => {
       // set initial state (so it’s invisible until triggered)
-      gsap.set(".about-fade", { autoAlpha: 0, y: 24, filter: "blur(6px)" });
+      gsap.set(".about-fade-animation", {
+        autoAlpha: 0,
+        y: 24,
+        filter: "blur(6px)",
+      });
 
-      gsap.to(".about-fade", {
+      gsap.to(".about-fade-animation", {
         autoAlpha: 1,
         y: 0,
         filter: "blur(0px)",
@@ -43,11 +55,11 @@ export default function MainContent() {
   }, []);
 
   return (
-    <div className={styles["main-content"]}>
+    <div className={styles.mainContent}>
       <Navigation />
-      <About />
-      <Projects />
-      <Contact />
+      {mainContentSectionBlueprint.map(
+        (section) => sectionComponents[section.id],
+      )}
       <Footer />
     </div>
   );

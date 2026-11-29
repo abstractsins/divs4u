@@ -8,7 +8,7 @@ import styles from "./Splash.module.css";
 import InstructionTitle from "./InstructionTitle";
 
 import { useInViewport } from "@/hooks/useInViewport";
-import { Sections } from "@/constants";
+import { getFirstMainContentSectionId } from "@/constants";
 // import { useRouter } from 'next/router';
 
 export default function Splash() {
@@ -30,11 +30,14 @@ export default function Splash() {
     }, 500);
   };
 
-  const continueToAbout = useCallback(() => {
-    const el = document.getElementById(Sections.About);
+  const continueToFirstSection = useCallback(() => {
+    const firstSectionId = getFirstMainContentSectionId();
+    if (!firstSectionId) return;
+
+    const el = document.getElementById(firstSectionId);
     if (el) {
       el.scrollIntoView({ behavior: "smooth", block: "start" });
-      history.pushState(null, "", `#${Sections.About}`);
+      history.pushState(null, "", `#${firstSectionId}`);
     }
   }, []);
 
@@ -52,10 +55,10 @@ export default function Splash() {
 
       if (e.key === "Enter") {
         e.preventDefault();
-        continueToAbout();
+        continueToFirstSection();
       }
     },
-    [continueToAbout],
+    [continueToFirstSection],
   );
 
   useEffect(() => {
@@ -92,8 +95,8 @@ export default function Splash() {
 
   return (
     <>
-      <div className={styles["splash-container"]}>
-        <div className={`flex items-center ${styles["toggle-name"]}`}>
+      <div className={styles.splashContainer}>
+        <div className={`flex items-center ${styles.toggleName}`}>
           <PowerToggle handleToggle={handleToggle} checked={isToggled} />
           {(hasBooted || isPowerOn) && <BootName isPowerOn={isPowerOn} />}
         </div>
@@ -102,14 +105,14 @@ export default function Splash() {
           <>
             <SplashSubTitles isPowerOn={isPowerOn} name={NAME} />
             <div className="flex w-[100%]" ref={ref}>
-              <InstructionTitle onActivate={continueToAbout} />
+              <InstructionTitle onActivate={continueToFirstSection} />
             </div>
           </>
         )}
 
         {/* Scanline overlay is scoped to splash only to avoid tinting sticky UI outside hero */}
         <div
-          className={`${styles["scanlines"]} ${isPowerOn && styles["active"]}`}
+          className={`${styles.scanlines} ${isPowerOn && styles.active}`}
           aria-hidden="true"
         />
       </div>

@@ -4,7 +4,7 @@
 
 import Link from "next/link";
 import { useState, type MouseEvent } from "react";
-import { graphicDimensions, Sections } from "@/constants";
+import { siteSectionBlueprint, Sections } from "@/constants";
 import styles from "./Nav.module.css";
 import { CgClose } from "react-icons/cg";
 
@@ -20,17 +20,25 @@ export default function Navigation() {
 
   const handleSectionNav = (
     event: MouseEvent<HTMLAnchorElement>,
-    sectionId: string,
+    sectionId: Sections,
   ) => {
     event.preventDefault();
 
-    mobileNavClickHandler();
+    if (isMobileNavOverlayVisible) {
+      mobileNavClickHandler();
+    }
 
-    const section = document.querySelector(sectionId);
+    if (sectionId === Sections.Hero) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.history.replaceState(null, "", "#");
+      return;
+    }
+
+    const section = document.getElementById(sectionId);
     if (!section) return;
 
     section.scrollIntoView({ behavior: "smooth", block: "start" });
-    window.history.replaceState(null, "", sectionId);
+    window.history.replaceState(null, "", `#${sectionId}`);
   };
 
   const mobileNavClickHandler = () => {
@@ -38,76 +46,30 @@ export default function Navigation() {
     setMobileNavOverlayVisible((prev) => !prev);
   };
 
+  const navHref = (sectionId: Sections) =>
+    sectionId === Sections.Hero ? "#" : `#${sectionId}`;
+
+  const renderNavLinks = () =>
+    siteSectionBlueprint.map((section) => (
+      <Link
+        key={section.id}
+        href={navHref(section.id)}
+        onClick={(event) => handleSectionNav(event, section.id)}
+      >
+        {section.label}
+      </Link>
+    ));
+
   return (
     <>
       <div
         className={`${styles.mobileNavOverlay} ${isMobileNavOverlayVisible ? styles.visible : styles.hidden}`}
       >
         <CgClose className={styles.closeIcon} onClick={mobileNavClickHandler} />
-        <div className={styles.navLinksContainer}>
-          <Link
-            href={`#${Sections.Hero}`}
-            onClick={(event) => handleSectionNav(event, `#${Sections.Hero}`)}
-          >
-            {" "}
-            Home{" "}
-          </Link>
-          <Link
-            href={`#${Sections.About}`}
-            onClick={(event) => handleSectionNav(event, `#${Sections.About}`)}
-          >
-            {" "}
-            About{" "}
-          </Link>
-          <Link
-            href={`#${Sections.Projects}`}
-            onClick={(event) =>
-              handleSectionNav(event, `#${Sections.Projects}`)
-            }
-          >
-            {" "}
-            Projects{" "}
-          </Link>
-          <Link
-            href={`#${Sections.Contact}`}
-            onClick={(event) => handleSectionNav(event, `#${Sections.Contact}`)}
-          >
-            {" "}
-            Contact{" "}
-          </Link>
-        </div>
+        <div className={styles.navLinksContainer}>{renderNavLinks()}</div>
       </div>
 
-      <nav className={styles.navDesktop}>
-        <Link
-          href={`#${Sections.Hero}`}
-          onClick={(event) => handleSectionNav(event, `#${Sections.Hero}`)}
-        >
-          {" "}
-          Home{" "}
-        </Link>
-        <Link
-          href={`#${Sections.About}`}
-          onClick={(event) => handleSectionNav(event, `#${Sections.About}`)}
-        >
-          {" "}
-          About{" "}
-        </Link>
-        <Link
-          href={`#${Sections.Projects}`}
-          onClick={(event) => handleSectionNav(event, `#${Sections.Projects}`)}
-        >
-          {" "}
-          Projects{" "}
-        </Link>
-        <Link
-          href={`#${Sections.Contact}`}
-          onClick={(event) => handleSectionNav(event, `#${Sections.Contact}`)}
-        >
-          {" "}
-          Contact{" "}
-        </Link>
-      </nav>
+      <nav className={styles.navDesktop}>{renderNavLinks()}</nav>
 
       <nav
         className={`${styles.navMobile} ${isMobileNavHamburgerVisible ? styles.visible : styles.hidden}`}

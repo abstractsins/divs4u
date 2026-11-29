@@ -9,36 +9,49 @@ import { FaReact } from "react-icons/fa";
 import { ProjectLinkType } from "./ProjectMinorCard";
 
 interface Props {
-    linkType: ProjectLinkType;
-    link: string;
-    icon?: IconType;
+  linkType: ProjectLinkType;
+  link: string;
+  icon?: IconType;
 }
 
 export default function ProjectCardLink({ linkType, link, icon: Icon }: Props) {
-
-    const typeToText = (linkType: string): string => {
-        switch (linkType) {
-            case 'repo': return 'Repo';
-            case 'live': return 'Live Link';
-            case 'preview': return 'Preview';
-            case 'video': return 'Video';
-            default: return '';
-        }
-    };
-
-    const typeToIcon = (linkType: string): IconType => {
-        switch (linkType) {
-            case 'repo': return SiGithub;
-            case 'live': return FaReact;
-            case 'preview': return LuComputer;
-            case 'video': return MdOutlineOndemandVideo;
-            default: return SiVercel;
-        }
+  const typeToText = (linkType: string): string => {
+    switch (linkType) {
+      case "repo":
+        return "Repo";
+      case "live":
+        return "Live Link";
+      case "preview":
+        return "Preview";
+      case "video":
+        return "Video";
+      default:
+        return "";
     }
+  };
 
-    if (!Icon) Icon = typeToIcon(linkType);
+  const typeToIcon = (linkType: string): IconType => {
+    switch (linkType) {
+      case "repo":
+        return SiGithub;
+      case "live":
+        return FaReact;
+      case "preview":
+        return LuComputer;
+      case "video":
+        return MdOutlineOndemandVideo;
+      default:
+        return SiVercel;
+    }
+  };
 
-    return (
-        <span><Link href={link} target='_new'><Icon /> {typeToText(linkType)}</Link></span>
-    );
+  if (!Icon) Icon = typeToIcon(linkType);
+
+  return (
+    <span>
+      <Link href={link} target="_new">
+        <Icon /> {typeToText(linkType)}
+      </Link>
+    </span>
+  );
 }

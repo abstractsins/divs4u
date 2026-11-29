@@ -30,20 +30,20 @@ export default function ProjectRecipes({ id, className }: Props) {
   return (
     <div
       id={id}
-      className={`${pacifico.variable} ${styles["project-card-wrapper"]} ${className}`}
+      className={`${pacifico.variable} ${styles.projectCardWrapper} ${className}`}
     >
-      <div className={styles["left-half"]}>
+      <div className={styles.leftHalf}>
         <Image alt="screenshot of game" src={recipePic} />
       </div>
 
-      <div className={styles["right-half"]}>
-        <div className={styles["middle"]}>
-          <div className={styles["titles"]}>
+      <div className={styles.rightHalf}>
+        <div className={styles.middle}>
+          <div className={styles.titles}>
             <h2 className="font-pacifico">Recipe Box</h2>
             <h3>Serverless Next.js Dashboard</h3>
           </div>
 
-          <div className={styles["logos"]}>
+          <div className={styles.logos}>
             <span>
               <RiNextjsFill title="Next.js" />
               <BiLogoTypescript title="TypeScript" />
@@ -55,8 +55,8 @@ export default function ProjectRecipes({ id, className }: Props) {
           </div>
         </div>
 
-        <div className={styles["links"]}>
-          <span className={styles["status"]}>Current Project</span>
+        <div className={styles.links}>
+          <span className={styles.status}>Current Project</span>
           <span>
             <Link
               href="https://recipes-omega-eight.vercel.app/login"

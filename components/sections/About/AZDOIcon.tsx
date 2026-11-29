@@ -1,9 +1,19 @@
-export default function AZDOIcon({ dimensions }: { dimensions: number }) {
+type AZDOIconProps = {
+  dimensions: number;
+  className?: string;
+  pathClassName?: string;
+};
+
+export default function AZDOIcon({
+  dimensions,
+  className,
+  pathClassName,
+}: AZDOIconProps) {
   return (
     <svg
+      className={className}
       height={dimensions}
       width={dimensions}
-      id="f4337506-5d95-4e80-b7ca-68498c6e008e"
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 18 18"
     >
@@ -25,7 +35,7 @@ export default function AZDOIcon({ dimensions }: { dimensions: number }) {
       </defs>
       <title>Icon-devops-261</title>
       <path
-        id="a91f0ca4-8fb7-4019-9c09-0a52e2c05754"
+        className={pathClassName}
         d="M17,4v9.74l-4,3.28-6.2-2.26V17L3.29,12.41l10.23.8V4.44Zm-3.41.49L7.85,1V3.29L2.58,4.84,1,6.87v4.61l2.26,1V6.57Z"
         fill="url(#ba420277-700e-42cc-9de9-5388a5c16e54)"
       />

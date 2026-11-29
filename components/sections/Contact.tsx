@@ -6,12 +6,11 @@ import { useEnterToNext } from "@/hooks/useEnterToNext";
 import { Sections } from "@/constants";
 
 export default function Contact() {
-  useEnterToNext(Sections.Projects, Sections.Contact, Sections.About);
+  useEnterToNext(Sections.Contact);
 
   return (
-    <section id={Sections.Contact} className={styles["contact-container"]}>
-      <h2 className={` ${styles["section-title"]}`}>Contact</h2>
-      <div className={styles["contact-body"]}>
+    <section id={Sections.Contact} className={styles.contactContainer}>
+      <div className={styles.contactBody}>
         <ContactForm />
         <Connect />
       </div>

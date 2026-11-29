@@ -29,7 +29,7 @@ import { Sections } from "@/constants";
 gsap.registerPlugin(ScrollTrigger);
 
 export default function Projects() {
-  useEnterToNext(Sections.About, Sections.Projects, Sections.Contact);
+  useEnterToNext(Sections.Projects);
 
   // GSAP Animation
   useEffect(() => {
@@ -144,9 +144,8 @@ export default function Projects() {
   }, []);
 
   return (
-    <section id={Sections.Projects} className={styles["projects-container"]}>
-      <h2 className={` ${styles["section-title"]}`}>Projects</h2>
-      <div className={styles["projects-body"]}>
+    <section id={Sections.Projects} className={styles.projectsContainer}>
+      <div className={styles.projectsBody}>
         <ProjectGainsDB id="project-1" className="projectMajorCard" />
         <ProjectPuckDropper id="project-2" className="projectMajorCard" />
         <ProjectRecipes id="project-3" className="projectMajorCard" />

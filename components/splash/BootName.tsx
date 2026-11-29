@@ -19,7 +19,7 @@ export default function BootName({ isPowerOn }: { isPowerOn: boolean }) {
     text.split("").map((ch, i) => (
       <span
         key={`${startIndex}-${i}-${ch}`}
-        className={styles["boot-letter"]}
+        className={styles.bootLetter}
         style={{ ["--d" as string]: `${(startIndex + i) * LETTER_DELAY}ms` }}
       >
         {ch}
@@ -28,20 +28,20 @@ export default function BootName({ isPowerOn }: { isPowerOn: boolean }) {
 
   return (
     <div
-      className={`${styles["boot-wrap"]} ${!isPowerOn ? styles["off"] : ""}`}
+      className={`${styles.bootWrap} ${!isPowerOn ? styles.off : ""}`}
       style={{ ["--cursor-delay" as string]: `${totalMs}ms` }}
     >
-      <h1 className={`font-title ${styles["boot-line"]}`}>
-        <span className={styles["name-first-line"]}>
+      <h1 className={`font-title ${styles.bootLine}`}>
+        <span className={styles.nameFirstLine}>
           {renderChars(MOBILE_LINE_ONE, 0)}
         </span>
-        <span className={styles["name-separator"]} aria-hidden="true">
+        <span className={styles.nameSeparator} aria-hidden="true">
           {" "}
         </span>
-        <span className={styles["name-second-line"]}>
+        <span className={styles.nameSecondLine}>
           {renderChars(MOBILE_LINE_TWO, MOBILE_LINE_ONE.length + 1)}
           {/* keep cursor mounted so it can animate out on power-off */}
-          <span className={styles["boot-cursor"]} aria-hidden="true">
+          <span className={styles.bootCursor} aria-hidden="true">
             _
           </span>
         </span>

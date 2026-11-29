@@ -1,4 +1,4 @@
-.switch-container {
+.switchContainer {
   display: flex;
   margin: 0 2vw;
 }
@@ -200,7 +200,7 @@
 }
 
 @media (max-width: 768px) {
-  .switch-container {
+  .switchContainer {
     width: 52px;
     height: 40px;
     display: flex;

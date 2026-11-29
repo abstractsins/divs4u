@@ -1,21 +1,19 @@
-
-
 .logos {
-    font-size: clamp(12pt, 1vw + 1.5rem, 2rem);
+  font-size: clamp(12pt, 1vw + 1.5rem, 2rem);
 }
 
 .logos span {
-    display: flex;
-    gap: 1vw;
+  display: flex;
+  gap: 1vw;
 }
 
 .logos svg {
-    display: inline-flex;
-    color: var(--color-honey);
+  display: inline-flex;
+  color: var(--color-honey);
 }
 
 span.status {
-    color: var(--color-mustard);
-    font-size: clamp(12pt, .75vw, 26pt);
-    font-style: italic;
+  color: var(--color-mustard);
+  font-size: clamp(12pt, 0.75vw, 26pt);
+  font-style: italic;
 }

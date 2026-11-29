@@ -1,4 +1,4 @@
-.sub-container {
+.subContainer {
   margin: 1vh 5vw;
 }
 
@@ -130,7 +130,7 @@
 }
 
 @media (max-width: 768px) {
-  .sub-container {
+  .subContainer {
     margin-top: 2rem;
   }
 
@@ -147,7 +147,7 @@
     commandIdle 3s steps(1, end) calc(var(--ld, 0ms) + 1400ms) infinite;
 }
 
-.instruction-wrapper {
+.instructionWrapper {
   margin-top: 5vh;
   display: flex;
   width: 100%;

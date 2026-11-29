@@ -1,8 +1,8 @@
-.toggle-name {
+.toggleName {
   min-height: 240px;
 }
 
-.splash-container {
+.splashContainer {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -54,7 +54,7 @@
 }
 
 @media (max-width: 930px) {
-  .toggle-name {
+  .toggleName {
     min-height: 180px;
     width: 100%;
     flex-direction: column;
@@ -64,7 +64,7 @@
 }
 
 @media (max-width: 768px) {
-  .toggle-name {
+  .toggleName {
     min-height: 160px;
     justify-content: space-between;
   }

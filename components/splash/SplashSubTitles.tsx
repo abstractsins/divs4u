@@ -17,11 +17,11 @@ export default function SplashSubTitles({ name, isPowerOn }: Props) {
     (name.length - 1) * LETTER_DELAY + BOOT_PHASE_MS + LINES_START_VAR;
 
   return (
-    <div className={styles["sub-container"]}>
+    <div className={styles.subContainer}>
       {lines.map((text, i) => (
         <div
           key={i}
-          className={`font-title ${styles["sub"]} ${!isPowerOn ? styles["subOff"] : ""}`}
+          className={`font-title ${styles.sub} ${!isPowerOn ? styles.subOff : ""}`}
           style={{ ["--ld" as string]: `${LINES_START + i * LINE_STAGGER}ms` }}
         >
           {text}
