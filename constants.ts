@@ -1,8 +1,8 @@
 export enum Sections {
-  About = "about",
-  Contact = "contact",
-  Hero = "hero",
-  Projects = "projects",
+  About = "About",
+  Contact = "Contact",
+  Hero = "Home",
+  Projects = "Projects",
 }
 
 type SiteSection = {
@@ -12,10 +12,18 @@ type SiteSection = {
 };
 
 export const siteSectionBlueprint: SiteSection[] = [
-  { id: Sections.Hero, label: "Home" },
-  { id: Sections.About, label: "About", renderInMainContent: true },
-  // { id: Sections.Projects, label: "Projects", renderInMainContent: true },
-  { id: Sections.Contact, label: "Contact", renderInMainContent: true },
+  { id: Sections.Hero, label: Sections.Hero },
+  {
+    id: Sections.About,
+    label: Sections.About,
+    renderInMainContent: true,
+  },
+  // { id: Sections.Projects.toLowerCase() as Sections, label: Sections.Projects, renderInMainContent: true },
+  {
+    id: Sections.Contact,
+    label: Sections.Contact,
+    renderInMainContent: true,
+  },
 ];
 
 export const mainContentSectionBlueprint = siteSectionBlueprint.filter(
@@ -24,24 +32,6 @@ export const mainContentSectionBlueprint = siteSectionBlueprint.filter(
 
 export function getFirstMainContentSectionId(): Sections | undefined {
   return mainContentSectionBlueprint[0]?.id;
-}
-
-export function getEnterNavigationTargets(currentId: Sections): {
-  prevId?: Sections;
-  nextId?: Sections;
-} {
-  const sectionIds = mainContentSectionBlueprint.map((section) => section.id);
-  const currentIndex = sectionIds.indexOf(currentId);
-
-  if (currentIndex === -1 || sectionIds.length <= 1) return {};
-
-  const prevIndex = (currentIndex - 1 + sectionIds.length) % sectionIds.length;
-  const nextIndex = (currentIndex + 1) % sectionIds.length;
-
-  return {
-    prevId: sectionIds[prevIndex],
-    nextId: sectionIds[nextIndex],
-  };
 }
 
 export enum HighlightCategory {
@@ -72,6 +62,12 @@ type BioStrings = {
   skillList: SkillItem[];
 };
 
+type EngineeringPanelStrings = {
+  key: EngineeringKey;
+  title: string;
+  bodyText: string;
+};
+
 type AppStrings = {
   splash: {
     headlines: string[];
@@ -80,7 +76,19 @@ type AppStrings = {
     typeBoxSkills: string[];
     bio: BioStrings;
   };
+  engineering: {
+    panels: EngineeringPanelStrings[];
+  };
 };
+
+export enum EngineeringKey {
+  Build = "Build",
+  Complexity = "Complexity",
+  AiForce = "AiForce",
+  Design = "Design",
+  Humans = "Humans",
+  Impact = "Impact",
+}
 
 export const strings = {
   splash: {
@@ -102,7 +110,7 @@ export const strings = {
       "Support Engineering",
       "Full Stack Developement",
       "Recharts • Gsap • UI/UX",
-      "CI/CD • Vercel • Railway",
+      "CI/CD • Pipeline Development",
       "Game Development • Multimedia",
       "Express.js • Tailwind • Web Design",
       "Terminal Emulation Parsing",
@@ -116,6 +124,8 @@ export const strings = {
       "Fontend Development",
       "Backend Development",
       "Bash • Powershell Scripting",
+      "Azure DevOps • Github Actions",
+      "Cloud Deployment • Vercel • Railway",
     ],
     bio: {
       lede: {
@@ -225,6 +235,46 @@ export const strings = {
         },
       ],
     },
+  },
+  engineering: {
+    panels: [
+      {
+        key: EngineeringKey.Build,
+        title: "Build for reuse",
+        bodyText:
+          "When I find myself solving the same problem across multiple projects, I start looking for opportunities to turn that solution into a framework.",
+      },
+      {
+        key: EngineeringKey.Complexity,
+        title: "Justify the complexity",
+        bodyText:
+          "Not every application needs a complicated architecture. Every additional layer, dependency, and abstraction should earn its place.",
+      },
+      {
+        key: EngineeringKey.AiForce,
+        title: "AI as a force multiplier",
+        bodyText:
+          "I use AI to accelerate development, explore alternatives, and challenge my assumptions. It doesn't absolve me of responsibility for the code I ship.",
+      },
+      {
+        key: EngineeringKey.Design,
+        title: "Quality by design",
+        bodyText:
+          "Accessibility, automated testing, and maintainability are much easier to build into an application than to retrofit into one.",
+      },
+      {
+        key: EngineeringKey.Humans,
+        title: "Engineer for humans",
+        bodyText:
+          "Whether someone is using a web browser or a wearable display in a warehouse, their environment should inform my engineering decisions.",
+      },
+      {
+        key: EngineeringKey.Impact,
+        title: "Measure the impact",
+        bodyText:
+          "I'm as interested in how much development time a solution saves as I am in what the solution itself can do.",
+      },
+    ],
   },
 } satisfies AppStrings;
 

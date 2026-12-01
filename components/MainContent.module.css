@@ -6,8 +6,7 @@
 .aboutContainer {
   display: flex;
   flex-direction: column;
-  height: 100%;
-  height: calc(100dvh - var(--height-nav-desktop));
+  min-height: calc(100dvh - var(--height-nav-desktop));
 }
 
 .sectionTitle {
@@ -33,9 +32,10 @@
 .aboutBody {
   display: flex;
   justify-content: space-evenly;
-  align-items: center;
+  align-items: flex-start;
   gap: clamp(16px, 4vw, 48px);
   min-height: calc(100vh - var(--height-nav-desktop));
+  /* padding: clamp(16px, 3vh, 32px) 0; */
 }
 
 .bioLeft {
@@ -45,14 +45,16 @@
   padding: 5vh 2vw;
   display: flex;
   align-items: center;
-  height: 100%;
-  border-radius: 20px;
+  align-self: flex-start;
+  position: sticky;
+  top: var(--height-nav-desktop);
+  max-height: calc(100dvh - var(--height-nav-desktop));
+  border-radius: var(--border-radius-major);
 }
 
 .bioRight {
   display: flex;
-  align-items: center;
-  height: 100%;
+  align-items: flex-start;
 }
 
 .bioPic {
@@ -63,16 +65,6 @@
   height: auto;
   border-radius: 50%;
   flex: 0 0 auto;
-}
-
-.aboutTextContainer {
-  /* background-color: transparent; */
-  border: 1px solid transparent;
-  border: 3px solid var(--color-teal);
-  height: fit-content;
-  width: 50vw;
-  border-radius: 20px;
-  padding: 2vh 1vw;
 }
 
 .projectsBody {
@@ -86,7 +78,7 @@
 .minorRow {
   display: flex;
   /* background-color: var(--color-dusk); */
-  border-radius: 20px;
+  border-radius: var(--border-radius-major);
   width: clamp(100px, 65vw, 1500px);
   height: clamp(100px, 25vh, 500px);
   transform: translateX(-100vw);

@@ -8,7 +8,6 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import ProjectGainsDB from "./Projects/ProjectGainsDB";
 import ProjectPuckDropper from "./Projects/ProjectPuckDropper";
 
-import { useEnterToNext } from "@/hooks/useEnterToNext";
 import ProjectRecipes from "./Projects/ProjectRecipes";
 
 import sammySeal from "@/public/images/sammysealpage.webp";
@@ -29,8 +28,6 @@ import { Sections } from "@/constants";
 gsap.registerPlugin(ScrollTrigger);
 
 export default function Projects() {
-  useEnterToNext(Sections.Projects);
-
   // GSAP Animation
   useEffect(() => {
     const ctx = gsap.context(() => {

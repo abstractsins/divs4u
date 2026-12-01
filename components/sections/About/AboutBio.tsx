@@ -8,6 +8,7 @@ import {
 //* STYLES
 import styles from "./AboutBio.module.css";
 import { getTechLogos } from "./TechLogos";
+import Engineering from "./Engineering";
 
 export default function AboutBio() {
   const { bio } = strings.about;
@@ -39,54 +40,60 @@ export default function AboutBio() {
     ));
 
   return (
-    <div className={`about-fade-animation`}>
-      <h3 id="about-bio-title" className="sr-only">
-        About Daniel
-      </h3>
+    <div className={styles.bioRightWrapper}>
+      <div id="about-text-container" className={styles.aboutTextContainer}>
+        <div className={`about-fade-animation`}>
+          <h3 id="about-bio-title" className="sr-only">
+            About Daniel
+          </h3>
 
-      <p className={styles.lede}>
-        <strong>{renderSegments(bio.lede.title)}</strong>
-        <br />
-        {renderSegments(bio.lede.subTitle)}
-      </p>
+          <p className={styles.lede}>
+            <strong>{renderSegments(bio.lede.title)}</strong>
+            <br />
+            {renderSegments(bio.lede.subTitle)}
+          </p>
 
-      <div className={styles.bioTextWrapper}>
-        <p className={styles.bioText}>{renderSegments(bio.main.p1)}</p>
-        <p className={styles.bioText}>{renderSegments(bio.main.p2)}</p>
-      </div>
+          <div className={styles.bioTextWrapper}>
+            <p className={styles.bioText}>{renderSegments(bio.main.p1)}</p>
+            <p className={styles.bioText}>{renderSegments(bio.main.p2)}</p>
+          </div>
 
-      <div className={styles.bioBottom}>
-        <ul className={styles.list}>
-          {bio.skillList.map((skillSet) => (
-            <li key={skillSet.label}>
-              {skillSet.emoji} <b>{skillSet.label}:</b>{" "}
-              {renderValueSegments(skillSet.values)}
-            </li>
-          ))}
-        </ul>
+          <div className={styles.bioBottom}>
+            <ul className={styles.list}>
+              {bio.skillList.map((skillSet) => (
+                <li key={skillSet.label}>
+                  {skillSet.emoji} <b>{skillSet.label}:</b>{" "}
+                  {renderValueSegments(skillSet.values)}
+                </li>
+              ))}
+            </ul>
 
-        <div className={styles.logosContainer}>
-          {techLogos.map((tech) => (
-            <span
-              key={tech.name}
-              className={styles.logoItem}
-              data-tooltip={tech.name}
-              role="img"
-              aria-label={tech.name}
-              tabIndex={0}
-            >
-              <span className={`${styles.logoLayer} ${styles.logoMono}`}>
-                {tech.mono}
-              </span>
-              <span
-                className={`${styles.logoLayer} ${styles.logoBrand} ${tech.brandClassName ?? ""}`}
-              >
-                {tech.brand}
-              </span>
-            </span>
-          ))}
+            <div className={styles.logosContainer}>
+              {techLogos.map((tech) => (
+                <span
+                  key={tech.name}
+                  className={styles.logoItem}
+                  data-tooltip={tech.name}
+                  role="img"
+                  aria-label={tech.name}
+                  tabIndex={-1}
+                >
+                  <span className={`${styles.logoLayer} ${styles.logoMono}`}>
+                    {tech.mono}
+                  </span>
+                  <span
+                    className={`${styles.logoLayer} ${styles.logoBrand} ${tech.brandClassName ?? ""}`}
+                  >
+                    {tech.brand}
+                  </span>
+                </span>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
+
+      <Engineering />
     </div>
   );
 }

@@ -1,3 +1,19 @@
+.bioRightWrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.aboutTextContainer {
+  /* background-color: transparent; */
+  border: 3px solid var(--color-teal);
+  height: fit-content;
+  width: 50vw;
+  border-radius: var(--border-radius-major);
+  padding: 2vh 1vw;
+  margin-top: 12vh;
+  margin-bottom: 15vh;
+}
+
 /* paragraph */
 .lede {
   margin: 0;
@@ -197,4 +213,38 @@
   .panel {
     border-radius: 16px;
   }
+}
+
+.engineeringSectionTitle {
+  font-size: clamp(0.4rem, 1.5vw, 2.5rem);
+  /* font-size: 1.5rem; */
+  color: var(--color-pink-hot);
+  margin-bottom: 2rem;
+}
+
+.engineeringTextContainer {
+  border: 3px solid transparent;
+  display: flex;
+  align-self: center;
+  justify-content: center;
+  align-content: space-around;
+  flex-wrap: wrap;
+  width: calc(50vw - 15px);
+  gap: 15px;
+  /* height: 55vh; */
+}
+
+.engineeringPanel {
+  border-radius: var(--border-radius-major);
+  border: 1px solid var(--color-teal);
+  width: calc(25vw - 45px);
+  padding: 15px;
+}
+
+.engineeringPanelIconContainer {
+  color: var(--color-green-bright);
+}
+.engineeringPanelTitle {
+  font-weight: bold;
+  margin: 5px 0;
 }

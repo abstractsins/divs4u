@@ -5,7 +5,7 @@
   position: absolute;
   right: 200px;
   gap: 15px;
-  border-radius: 20px;
+  border-radius: var(--border-radius-major);
   border: 1px solid var(--color-mustard);
   padding: 2vh 1vw;
 }

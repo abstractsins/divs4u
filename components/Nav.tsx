@@ -2,8 +2,7 @@
 //* ----------------------- IMPORT ----------------------- //
 //* ------------------------------------------------------ //
 
-import Link from "next/link";
-import { useEffect, useState, type MouseEvent } from "react";
+import { useEffect, useState } from "react";
 import { siteSectionBlueprint, Sections } from "@/constants";
 import styles from "./Nav.module.css";
 import { CgClose } from "react-icons/cg";
@@ -23,11 +22,12 @@ export default function Navigation() {
 
   useEffect(() => {
     const sectionIds = siteSectionBlueprint.map((section) => section.id);
-    const sectionRatios = new Map<Sections, number>();
 
     const hashSectionId = window.location.hash.replace("#", "");
     if (hashSectionId) {
-      const matchedSection = sectionIds.find((sectionId) => sectionId === hashSectionId);
+      const matchedSection = sectionIds.find(
+        (sectionId) => sectionId === hashSectionId,
+      );
       if (matchedSection) {
         setActiveSectionId(matchedSection);
       }
@@ -40,70 +40,33 @@ export default function Navigation() {
         ),
       ) || 0;
 
-    const updateActiveSection = () => {
-      let bestSectionId: Sections | undefined;
-      let bestRatio = 0;
+    const resolveActiveSection = () => {
+      const anchorY = window.scrollY + navHeight + 8;
+      let nextActiveSection = Sections.Hero;
 
       for (const sectionId of sectionIds) {
-        const ratio = sectionRatios.get(sectionId) ?? 0;
-        if (ratio > bestRatio) {
-          bestRatio = ratio;
-          bestSectionId = sectionId;
+        const section = document.getElementById(sectionId);
+        if (!section) continue;
+
+        if (section.offsetTop <= anchorY) {
+          nextActiveSection = sectionId;
         }
       }
 
-      if (bestSectionId && bestRatio > 0) {
-        setActiveSectionId(bestSectionId);
-        return;
-      }
-
-      if (window.scrollY <= 16) {
-        setActiveSectionId(Sections.Hero);
-      }
+      setActiveSectionId(nextActiveSection);
     };
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          const targetId = entry.target.id as Sections;
-          sectionRatios.set(
-            targetId,
-            entry.isIntersecting ? entry.intersectionRatio : 0,
-          );
-        }
-        updateActiveSection();
-      },
-      {
-        threshold: [0, 0.2, 0.4, 0.6, 0.8, 1],
-        rootMargin: `-${navHeight}px 0px -45% 0px`,
-      },
-    );
-
-    for (const sectionId of sectionIds) {
-      const section = document.getElementById(sectionId);
-      if (!section) continue;
-      observer.observe(section);
-    }
-
-    const onScroll = () => {
-      if (window.scrollY <= 16) {
-        setActiveSectionId(Sections.Hero);
-      }
-    };
-
-    window.addEventListener("scroll", onScroll, { passive: true });
+    resolveActiveSection();
+    window.addEventListener("scroll", resolveActiveSection, { passive: true });
+    window.addEventListener("resize", resolveActiveSection);
 
     return () => {
-      observer.disconnect();
-      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("scroll", resolveActiveSection);
+      window.removeEventListener("resize", resolveActiveSection);
     };
   }, []);
 
-  const handleSectionNav = (
-    event: MouseEvent<HTMLAnchorElement>,
-    sectionId: Sections,
-  ) => {
-    event.preventDefault();
+  const handleSectionNav = (sectionId: Sections) => {
     setActiveSectionId(sectionId);
 
     if (isMobileNavOverlayVisible) {
@@ -112,7 +75,6 @@ export default function Navigation() {
 
     if (sectionId === Sections.Hero) {
       window.scrollTo({ top: 0, behavior: "smooth" });
-      window.history.replaceState(null, "", "#");
       return;
     }
 
@@ -120,7 +82,6 @@ export default function Navigation() {
     if (!section) return;
 
     section.scrollIntoView({ behavior: "smooth", block: "start" });
-    window.history.replaceState(null, "", `#${sectionId}`);
   };
 
   const mobileNavClickHandler = () => {
@@ -128,19 +89,18 @@ export default function Navigation() {
     setMobileNavOverlayVisible((prev) => !prev);
   };
 
-  const navHref = (sectionId: Sections) =>
-    sectionId === Sections.Hero ? "#" : `#${sectionId}`;
-
   const renderNavLinks = () =>
     siteSectionBlueprint.map((section) => (
-      <Link
+      <button
+        type="button"
         key={section.id}
-        href={navHref(section.id)}
+        data-nav-link={section.id}
         className={`${styles.navLink} ${activeSectionId === section.id ? styles.navLinkActive : ""}`}
-        onClick={(event) => handleSectionNav(event, section.id)}
+        tabIndex={0}
+        onClick={() => handleSectionNav(section.id)}
       >
         {section.label}
-      </Link>
+      </button>
     ));
 
   return (

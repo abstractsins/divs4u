@@ -57,9 +57,10 @@ export default function MainContent() {
   return (
     <div className={styles.mainContent}>
       <Navigation />
-      {mainContentSectionBlueprint.map(
-        (section) => sectionComponents[section.id],
-      )}
+      {mainContentSectionBlueprint.map((section) => {
+        console.log(section);
+        return sectionComponents[section.id];
+      })}
       <Footer />
     </div>
   );

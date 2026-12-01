@@ -141,10 +141,17 @@ export default function TypeBox({
   useEffect(() => {
     if (!active) return;
     let cancelled = false;
+    const recentLines: string[] = [];
+    const RECENT_WINDOW = 8;
     const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
     const prefersReduced =
       typeof window !== "undefined" &&
       window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    const pickRandomLine = () => {
+      const candidates = data.filter((line) => !recentLines.includes(line));
+      const pool = candidates.length > 0 ? candidates : data;
+      return pool[Math.floor(Math.random() * pool.length)];
+    };
 
     const typeOneLine = async (raw: string) => {
       const line = `> ${raw}`;
@@ -167,14 +174,17 @@ export default function TypeBox({
     };
 
     (async () => {
-      // ⬇️ idle first
+      // idle first
       await wait(initialIdle);
       if (cancelled) return;
 
-      let i = 0;
       while (!cancelled) {
-        await typeOneLine(data[i % data.length] + ";");
-        i++;
+        const nextLine = pickRandomLine();
+        await typeOneLine(nextLine + ";");
+        recentLines.push(nextLine);
+        if (recentLines.length > RECENT_WINDOW) {
+          recentLines.shift();
+        }
       }
     })();
 

@@ -7,14 +7,11 @@ import PowerToggle from "./PowerToggle";
 import styles from "./Splash.module.css";
 import InstructionTitle from "./InstructionTitle";
 
-import { useInViewport } from "@/hooks/useInViewport";
 import { getFirstMainContentSectionId, Sections } from "@/constants";
 // import { useRouter } from 'next/router';
 
 export default function Splash() {
   // const app = useRouter();
-  const { ref, inView } = useInViewport<HTMLDivElement>({ threshold: 0.5 });
-
   const [isPowerOn, setPower] = useState(false);
   const [isToggled, setToggle] = useState(false);
   const [hasBooted, setHasBooted] = useState(false);
@@ -37,34 +34,13 @@ export default function Splash() {
     const el = document.getElementById(firstSectionId);
     if (el) {
       el.scrollIntoView({ behavior: "smooth", block: "start" });
-      history.pushState(null, "", `#${firstSectionId}`);
     }
+
+    const navLink = document.querySelector<HTMLElement>(
+      `[data-nav-link="${firstSectionId}"]`,
+    );
+    navLink?.focus({ preventScroll: true });
   }, []);
-
-  const onKey = useCallback(
-    (e: KeyboardEvent) => {
-      // ignore when typing
-      const t = e.target as HTMLElement | null;
-      if (
-        t &&
-        (t.tagName === "INPUT" ||
-          t.tagName === "TEXTAREA" ||
-          t.isContentEditable)
-      )
-        return;
-
-      if (e.key === "Enter") {
-        e.preventDefault();
-        continueToFirstSection();
-      }
-    },
-    [continueToFirstSection],
-  );
-
-  useEffect(() => {
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [onKey]);
 
   // Fade scanlines with scroll, and also fade to 0 when power is off
   useEffect(() => {
@@ -104,7 +80,7 @@ export default function Splash() {
         {hasBooted && isPowerOn && (
           <>
             <SplashSubTitles isPowerOn={isPowerOn} name={NAME} />
-            <div className="flex w-[100%]" ref={ref}>
+            <div className="flex w-[100%]">
               <InstructionTitle onActivate={continueToFirstSection} />
             </div>
           </>

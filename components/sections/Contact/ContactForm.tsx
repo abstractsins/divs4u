@@ -38,15 +38,22 @@ const emptyForm: ContactForm = {
 
 export default function ContactForm() {
   const formRef = useRef<HTMLFormElement>(null);
+  const isFlipLockedRef = useRef(false);
+  const flipAnimationRef = useRef<gsap.core.Tween | null>(null);
 
   const [formError, setFormError] = useState<FormError | undefined>();
   const [isFormAwake, setFormAwake] = useState(false);
+  const [isFormFocused, setFormFocused] = useState(false);
 
   const [isSubmitWaiting, setSubmitWaiting] = useState(false);
 
   const [formState, setFormState] = useState<ContactForm>(emptyForm);
 
   const [showLoaded, setShowLoaded] = useState(false);
+  const isFormEmpty = Object.values(formState).every(
+    (value) => value.length === 0,
+  );
+  const isFlipLocked = isFormFocused || !isFormEmpty;
 
   const validate = (s: ContactForm): Validity => ({
     name: checkNameInput(s.name) && printableUnicode(s.name),
@@ -124,23 +131,59 @@ export default function ContactForm() {
   const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY || "";
   emailjs.init(publicKey);
 
+  useEffect(() => {
+    isFlipLockedRef.current = isFlipLocked;
+  }, [isFlipLocked]);
+
+  useEffect(() => {
+    if (!isFlipLocked) return;
+    flipAnimationRef.current?.progress(1);
+  }, [isFlipLocked]);
+
   // *--------------------- GSAP --------------------------- //
   useEffect(() => {
-    gsap.set("#contact-wrapper", { transformPerspective: 800 });
-    gsap.to("#contact-wrapper", {
-      rotationY: 180,
-      duration: 1.5,
-      ease: "power2.inOut",
-      scrollTrigger: {
-        trigger: "#contact-wrapper",
-        start: "top 36%",
-        toggleActions: "play pause resume reverse",
-        // markers: true
-      },
+    const ctx = gsap.context(() => {
+      const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+
+      gsap.set("#contact-wrapper", {
+        transformPerspective: 800,
+        rotationY: prefersReducedMotion ? 180 : 0,
+      });
+
+      if (prefersReducedMotion) {
+        return;
+      }
+
+      flipAnimationRef.current = gsap.to("#contact-wrapper", {
+        rotationY: 180,
+        duration: 1.5,
+        ease: "power2.inOut",
+        scrollTrigger: {
+          trigger: "#contact-wrapper",
+          start: "top 36%",
+          toggleActions: "play pause resume none",
+          onLeaveBack: (self) => {
+            if (isFlipLockedRef.current) {
+              self.animation?.progress(1);
+              return;
+            }
+
+            self.animation?.reverse();
+          },
+          // markers: true
+        },
+      });
     });
 
     // refresh in case images/layout shift after load
     requestAnimationFrame(() => ScrollTrigger.refresh());
+
+    return () => {
+      flipAnimationRef.current = null;
+      ctx.revert();
+    };
   }, []);
 
   // *--------------------- Form Validity --------------------------- //
@@ -169,6 +212,13 @@ export default function ContactForm() {
             ref={formRef}
             id={"contactForm"}
             className={styles.form}
+            onFocusCapture={() => setFormFocused(true)}
+            onBlurCapture={(e) => {
+              const nextFocused = e.relatedTarget as Node | null;
+              if (!e.currentTarget.contains(nextFocused)) {
+                setFormFocused(false);
+              }
+            }}
             onSubmit={handleSubmit}
           >
             <input type="hidden" name="contact_number" />

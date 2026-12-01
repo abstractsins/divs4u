@@ -9,7 +9,6 @@ import styles from "../MainContent.module.css";
 import TypeBox from "./About/TypeBox";
 
 import { strings } from "@/constants";
-import { useEnterToNext } from "@/hooks/useEnterToNext";
 
 import AboutBio from "./About/AboutBio";
 import { Sections } from "@/constants";
@@ -17,8 +16,6 @@ import { Sections } from "@/constants";
 gsap.registerPlugin(ScrollTrigger);
 
 export default function About() {
-  useEnterToNext(Sections.About);
-
   const [typeOn, setTypeOn] = useState(false);
   const boxRef = useRef<HTMLDivElement>(null);
 
@@ -47,12 +44,7 @@ export default function About() {
           </div>
         </div>
         <div className={styles.bioRight}>
-          <div
-            id="about-text-container"
-            className={`${styles.aboutTextContainer}`}
-          >
-            <AboutBio />
-          </div>
+          <AboutBio />
         </div>
       </div>
     </section>

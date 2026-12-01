@@ -21,7 +21,7 @@ export default function InstructionTitle({ onActivate }: Props) {
           <span
             className={`font-title ${styles.sub} ${styles.command} ${styles.commandDesktop}`}
           >
-            Press ENTER to Continue
+            Scroll To Continue
           </span>
 
           {/* MOBILE */}

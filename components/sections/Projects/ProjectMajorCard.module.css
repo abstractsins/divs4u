@@ -1,7 +1,7 @@
 .projectCardWrapper {
   display: flex;
   background-color: var(--color-dusk);
-  border-radius: 20px;
+  border-radius: var(--border-radius-major);
   width: clamp(100px, 65vw, 1500px);
   height: clamp(100px, 25vh, 500px);
   transform: translateX(-100vw);
@@ -27,7 +27,7 @@
 }
 
 .leftHalf img {
-  border-radius: 20px;
+  border-radius: var(--border-radius-major);
   height: 100%;
   width: auto;
 }
@@ -55,7 +55,7 @@
 
 .links {
   background-color: var(--background);
-  border-radius: 20px;
+  border-radius: var(--border-radius-major);
   display: flex;
   flex-direction: column;
   padding: 1.5vh 1vw;
@@ -71,7 +71,7 @@
 
 .links a {
   border: 1px solid rgba(192, 192, 192, 0.5);
-  border-radius: 20px;
+  border-radius: var(--border-radius-major);
   display: flex;
   align-items: center;
   gap: 10px;

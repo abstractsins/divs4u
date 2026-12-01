@@ -1,6 +1,14 @@
 @import "tailwindcss";
 
 :root {
+  --border-radius-xl: 20px;
+  --border-radius-lg: 15px;
+  --border-radius-md: 10px;
+  --border-radius-sm: 7px;
+  --border-radius-xs: 5px;
+
+  --border-radius-major: var(--border-radius-xl);
+
   --color-plum: #9e1871;
   --color-plum-semi: rgba(218, 32, 156, 0.62);
   --color-mustard: #9e8a18;
@@ -94,7 +102,6 @@ section {
   display: flex;
   flex-direction: column;
   position: relative;
-  padding: 20px;
   scroll-margin-top: 60px;
   height: 100%;
   min-height: calc(100dvh - var(--height-header));
