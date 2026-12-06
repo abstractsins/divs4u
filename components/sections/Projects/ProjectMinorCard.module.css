@@ -32,7 +32,7 @@
   display: flex;
   align-items: center;
   height: 100%;
-  font-size: clamp(10pt, 0.65vw, 18pt);
+  font-size: var(--font-size-fluid-project-meta);
 }
 
 .link a {
@@ -81,7 +81,7 @@
 }
 
 .titles h3 {
-  font-size: clamp(10pt, 0.65vw, 18pt);
+  font-size: var(--font-size-fluid-project-meta);
 }
 
 .rightHalf {

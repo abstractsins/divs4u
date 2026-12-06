@@ -3,11 +3,17 @@ import styles from "@/components/MainContent.module.css";
 import Connect from "./Contact/Connect";
 
 import { Sections } from "@/constants";
+import { contact } from "@/app/content/strings";
 
 export default function Contact() {
+  const [prefix, accent] = contact.sectionLabel.split(" ");
+
   return (
     <section id={Sections.Contact} className={styles.contactContainer}>
-      <div className={styles.sectionTitle}>Let's connect</div>
+      <div className={styles.contactSectionTitle}>
+        {prefix}{" "}
+        <span className={styles.contactSectionTitleAccent}>{accent}</span>
+      </div>
       <div className={styles.contactBody}>
         <ContactForm />
         <Connect />

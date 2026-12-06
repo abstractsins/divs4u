@@ -2,10 +2,10 @@
 //* ----------------------- IMPORT ----------------------- //
 //* ------------------------------------------------------ //
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { siteSectionBlueprint, Sections } from "@/constants";
-import styles from "./Nav.module.css";
 import { CgClose } from "react-icons/cg";
+import styles from "./Nav.module.css";
 
 //* ------------------------------------------------------ //
 //* ----------------------- EXPORT ----------------------- //
@@ -19,6 +19,8 @@ export default function Navigation() {
   const [activeSectionId, setActiveSectionId] = useState<Sections>(
     Sections.Hero,
   );
+
+  const desktopNavRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const sectionIds = siteSectionBlueprint.map((section) => section.id);
@@ -84,6 +86,13 @@ export default function Navigation() {
     section.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
+  const handleNavFocus = () => {
+    desktopNavRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  };
+
   const mobileNavClickHandler = () => {
     setMobileNavHamburgerVisible((prev) => !prev);
     setMobileNavOverlayVisible((prev) => !prev);
@@ -98,11 +107,13 @@ export default function Navigation() {
         className={`${styles.navLink} ${activeSectionId === section.id ? styles.navLinkActive : ""}`}
         tabIndex={0}
         onClick={() => handleSectionNav(section.id)}
+        onFocus={handleNavFocus}
       >
         {section.label}
       </button>
     ));
 
+  // * ---------- RETURN ---------- //
   return (
     <>
       <div
@@ -112,7 +123,9 @@ export default function Navigation() {
         <div className={styles.navLinksContainer}>{renderNavLinks()}</div>
       </div>
 
-      <nav className={styles.navDesktop}>{renderNavLinks()}</nav>
+      <nav className={styles.navDesktop} ref={desktopNavRef}>
+        {renderNavLinks()}
+      </nav>
 
       <nav
         className={`${styles.navMobile} ${isMobileNavHamburgerVisible ? styles.visible : styles.hidden}`}

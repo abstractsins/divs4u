@@ -88,7 +88,7 @@
 }
 
 .logos {
-  font-size: clamp(12pt, 1vw + 1.5rem, 2rem);
+  font-size: var(--font-size-fluid-project-logos);
 }
 
 .logos span {
@@ -103,6 +103,6 @@
 
 span.status {
   color: var(--color-mustard);
-  font-size: clamp(12pt, 0.75vw, 26pt);
+  font-size: var(--font-size-fluid-project-status);
   font-style: italic;
 }

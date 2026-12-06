@@ -1,0 +1,11 @@
+:root {
+  --border-radius-xl: 20px;
+  --border-radius-lg: 15px;
+  --border-radius-md: 10px;
+  --border-radius-sm: 7px;
+  --border-radius-xs: 5px;
+
+  --border-radius-major: var(--border-radius-xl);
+
+  --height-nav-desktop: 72px;
+}

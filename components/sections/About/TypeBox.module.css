@@ -24,7 +24,7 @@
     ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
     "Courier New", monospace;
   font-size: clamp(0.95rem, 1.6vw, 1.1rem);
-  line-height: 1.5;
+  line-height: var(--line-height-lg);
   color: #e8e8e8;
 }
 

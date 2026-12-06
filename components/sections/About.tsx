@@ -8,7 +8,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import styles from "../MainContent.module.css";
 import TypeBox from "./About/TypeBox";
 
-import { strings } from "@/constants";
+import { about } from "@/app/content/strings";
 
 import AboutBio from "./About/AboutBio";
 import { Sections } from "@/constants";
@@ -40,7 +40,7 @@ export default function About() {
           ></div>
 
           <div ref={boxRef}>
-            <TypeBox active={typeOn} data={strings.about.typeBoxSkills} />
+            <TypeBox active={typeOn} data={about.typeBoxSkills} />
           </div>
         </div>
         <div className={styles.bioRight}>

@@ -12,6 +12,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 import ScreenGuard from "@/components/ui/ScreenGuard";
 import Loaded from "@/components/ui/Loaded";
+import { animationControls } from "@/constants";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -40,6 +41,8 @@ export default function ContactForm() {
   const formRef = useRef<HTMLFormElement>(null);
   const isFlipLockedRef = useRef(false);
   const flipAnimationRef = useRef<gsap.core.Tween | null>(null);
+  const contactTriggerRef = useRef<ScrollTrigger | null>(null);
+  const isContactInViewRef = useRef(false);
 
   const [formError, setFormError] = useState<FormError | undefined>();
   const [isFormAwake, setFormAwake] = useState(false);
@@ -131,13 +134,24 @@ export default function ContactForm() {
   const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY || "";
   emailjs.init(publicKey);
 
-  useEffect(() => {
-    isFlipLockedRef.current = isFlipLocked;
-  }, [isFlipLocked]);
+  const rotateCard = (rotationY: 0 | 180) => {
+    flipAnimationRef.current?.kill();
+    flipAnimationRef.current = gsap.to("#contact-wrapper", {
+      rotationY,
+      duration: animationControls.contact.flip.DURATION_S,
+      ease: "power2.inOut",
+      overwrite: "auto",
+    });
+  };
 
   useEffect(() => {
-    if (!isFlipLocked) return;
-    flipAnimationRef.current?.progress(1);
+    isFlipLockedRef.current = isFlipLocked;
+    if (isFlipLocked) {
+      rotateCard(180);
+      return;
+    }
+
+    rotateCard(isContactInViewRef.current ? 180 : 0);
   }, [isFlipLocked]);
 
   // *--------------------- GSAP --------------------------- //
@@ -153,26 +167,26 @@ export default function ContactForm() {
       });
 
       if (prefersReducedMotion) {
+        isContactInViewRef.current = true;
         return;
       }
 
-      flipAnimationRef.current = gsap.to("#contact-wrapper", {
-        rotationY: 180,
-        duration: 1.5,
-        ease: "power2.inOut",
-        scrollTrigger: {
-          trigger: "#contact-wrapper",
-          start: "top 36%",
-          toggleActions: "play pause resume none",
-          onLeaveBack: (self) => {
-            if (isFlipLockedRef.current) {
-              self.animation?.progress(1);
-              return;
-            }
-
-            self.animation?.reverse();
-          },
-          // markers: true
+      contactTriggerRef.current = ScrollTrigger.create({
+        trigger: "#contact-wrapper",
+        start: "top 36%",
+        onEnter: () => {
+          isContactInViewRef.current = true;
+          rotateCard(180);
+        },
+        onEnterBack: () => {
+          isContactInViewRef.current = true;
+          rotateCard(180);
+        },
+        onLeaveBack: () => {
+          isContactInViewRef.current = false;
+          if (!isFlipLockedRef.current) {
+            rotateCard(0);
+          }
         },
       });
     });
@@ -181,6 +195,9 @@ export default function ContactForm() {
     requestAnimationFrame(() => ScrollTrigger.refresh());
 
     return () => {
+      contactTriggerRef.current?.kill();
+      contactTriggerRef.current = null;
+      flipAnimationRef.current?.kill();
       flipAnimationRef.current = null;
       ctx.revert();
     };
@@ -191,6 +208,10 @@ export default function ContactForm() {
   useEffect(() => {
     setFormAwake(!!(formState.name && formState.email && formState.message));
   }, [formState]);
+
+  const formInputFocusHandler = (event: React.FormEvent<HTMLInputElement>) => {
+    event.currentTarget.scrollIntoView({ block: "start" });
+  };
 
   return (
     <div>
@@ -243,6 +264,7 @@ export default function ContactForm() {
                 onChange={(e) =>
                   setFormState((prev) => ({ ...prev, name: e.target.value }))
                 }
+                onFocus={formInputFocusHandler}
               />
             </div>
 

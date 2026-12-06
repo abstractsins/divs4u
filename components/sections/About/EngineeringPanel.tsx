@@ -3,12 +3,12 @@ import { ReactElement } from "react";
 import styles from "./AboutBio.module.css";
 
 interface Props {
-  icon: ReactElement;
+  glyph: ReactElement;
   title: string;
   bodyText: string;
 }
 
-export default function Panel({ icon, title, bodyText }: Props) {
+export default function Panel({ glyph: icon, title, bodyText }: Props) {
   return (
     <div className={styles.engineeringPanel}>
       <div className={styles.engineeringPanelIconContainer}>{icon}</div>

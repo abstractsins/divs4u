@@ -4,11 +4,12 @@ import Image from "next/image";
 import gitHub from "@/public/images/github-mark-white.svg";
 import linkedIn from "@/public/images/linkedin-white.webp";
 import Link from "next/link";
+import { contact } from "@/app/content/strings";
 
 export default function Connect() {
   return (
     <div className={styles.wrapper}>
-      <span className={styles.title}>Connect</span>
+      <span className={styles.title}>{contact.otherLinksLabel}</span>
 
       <Link target="_new" href={"https://github.com/abstractsins"}>
         <Image

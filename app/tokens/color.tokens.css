@@ -1,0 +1,22 @@
+:root {
+  --color-ash: #3c3433;
+  --color-blue: #3f8df3;
+  --color-dusk: #201d30;
+  --color-eggplant: #4a233d;
+  --color-green-bright: #0ed54e;
+  --color-honey: #d1a625;
+  --color-mustard: #9e8a18;
+  --color-pink: #fb9cdb;
+  --color-pink-hot: rgb(255, 40, 154);
+  --color-plum: #9e1871;
+  --color-plum-semi: rgba(218, 32, 156, 0.62);
+  --color-slate: #1d1d1dc2;
+  --color-teal: #18999e;
+
+  --color-card-surface: #222222;
+
+  --color-technology: var(--color-green-bright);
+  --color-highlight: var(--color-pink-hot);
+
+  color-scheme: dark !important;
+}

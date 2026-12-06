@@ -1,37 +1,8 @@
 @import "tailwindcss";
 
-:root {
-  --border-radius-xl: 20px;
-  --border-radius-lg: 15px;
-  --border-radius-md: 10px;
-  --border-radius-sm: 7px;
-  --border-radius-xs: 5px;
-
-  --border-radius-major: var(--border-radius-xl);
-
-  --color-plum: #9e1871;
-  --color-plum-semi: rgba(218, 32, 156, 0.62);
-  --color-mustard: #9e8a18;
-  --color-honey: #d1a625;
-  --color-eggplant: #4a233d;
-  --color-green-bright: #0ed54e;
-  --color-teal: #18999e;
-  --color-pink: #fb9cdb;
-  --color-pink-hot: rgb(255, 40, 154);
-  --color-blue: #3f8df3;
-  --color-dusk: #201d30;
-  --color-slate: #1d1d1dc2;
-  --color-ash: #3c3433;
-
-  --height-nav-desktop: 72px;
-
-  --font-size-lg: 1.125rem;
-  --font-size-xlg: 1.5rem;
-
-  --letter-spacing-wide: 0.1em;
-
-  color-scheme: dark !important;
-}
+@import "./tokens/color.tokens.css";
+@import "./tokens/ui.tokens.css";
+@import "./tokens/font.tokens.css";
 
 * {
   padding: 0;

@@ -9,71 +9,41 @@ import type { Metadata } from "next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
 
+//* FONTS
+import { arbutus, geistMono, geistSans, montserrat, sixtyfour } from "./fonts";
+
 //* STYLES
 import "./globals.css";
-
-//* FONTS
-import {
-  Geist,
-  Montserrat,
-  Geist_Mono,
-  Arbutus_Slab,
-  Sixtyfour,
-} from "next/font/google";
-
-const montserrat = Montserrat({
-  variable: "--font-montserrat",
-  subsets: ["latin"],
-});
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-const arbutus = Arbutus_Slab({
-  variable: "--font-arbutus-slab",
-  subsets: ["latin"],
-  display: "swap",
-  weight: ["400"],
-});
-
-const sixtyfour = Sixtyfour({
-  variable: "--font-sixtyfour",
-  subsets: ["latin"],
-  display: "swap",
-  weight: ["400"],
-});
+import { appMetadata } from "./content/strings";
 
 //* ------------------------------------------------------ //
 //* ----------------------- EXPORT ----------------------- //
 //* ------------------------------------------------------ //
 
-// * ---------------METADATA--------------- //
-
+// * --------------- METADATA --------------- //
 export const metadata: Metadata = {
-  title: "Daniel Berlin, Software Engineer",
-  description: "Portfolio website for full stack developer Daniel Berlin",
+  title: appMetadata.title,
+  description: appMetadata.description,
 };
 
+// * --------------- COMPONENT --------------- //
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  // * ---------------RETURN--------------- //
+  const fontVariables = [
+    montserrat.variable,
+    sixtyfour.variable,
+    arbutus.variable,
+    geistSans.variable,
+    geistMono.variable,
+  ].join(" ");
 
+  // * ----- RETURN ----- //
   return (
     <html lang="en">
-      <body
-        id="hero"
-        className={`${montserrat.variable} ${sixtyfour.variable} ${arbutus.variable} ${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+      <body className={`${fontVariables} antialiased`}>
         {children}
         <SpeedInsights />
         <Analytics />

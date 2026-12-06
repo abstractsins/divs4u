@@ -9,9 +9,16 @@
   min-height: calc(100dvh - var(--height-nav-desktop));
 }
 
-.sectionTitle {
+.contactSectionTitle {
   position: absolute;
-  font-size: 24pt;
+  top: 40%;
+  left: 10%;
+  font-size: clamp(26pt, 1.75vw + 0.8rem, 34pt);
+  font-weight: 700;
+}
+
+.contactSectionTitleAccent {
+  color: var(--color-highlight);
 }
 
 @media (max-width: 1400px) {
@@ -36,6 +43,7 @@
   gap: clamp(16px, 4vw, 48px);
   min-height: calc(100vh - var(--height-nav-desktop));
   /* padding: clamp(16px, 3vh, 32px) 0; */
+  margin-bottom: 15%vh;
 }
 
 .bioLeft {

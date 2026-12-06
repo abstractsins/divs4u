@@ -1,6 +1,7 @@
 import styles from "./SplashSubTitles.module.css";
 
-import { strings, animationControls } from "@/constants";
+import { animationControls } from "@/constants";
+import { splash } from "@/app/content/strings";
 
 interface Props {
   name: string;
@@ -8,7 +9,7 @@ interface Props {
 }
 
 export default function SplashSubTitles({ name, isPowerOn }: Props) {
-  const { headlines: lines } = strings.splash;
+  const { headlines: lines } = splash;
 
   const {
     subtitles: { LETTER_DELAY, BOOT_PHASE_MS, LINES_START_VAR, LINE_STAGGER },

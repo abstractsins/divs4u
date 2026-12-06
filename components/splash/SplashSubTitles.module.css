@@ -232,7 +232,7 @@
   .commandMobile {
     display: inline-block;
     font-size: clamp(2rem, 9vw, 3rem);
-    line-height: 1;
+    line-height: var(--line-height-md);
     animation:
       arrowBoot 1.2s ease-out var(--ld, 0ms) forwards,
       arrowIdle 3s steps(1, end) calc(var(--ld, 0ms) + 1400ms) infinite,

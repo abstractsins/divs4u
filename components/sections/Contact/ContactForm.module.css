@@ -1,5 +1,6 @@
 .formWrapper {
-  background-color: var(--background);
+  background-color: var(--color-card-surface);
+  box-shadow: none;
   display: flex;
   border: 1px solid var(--color-green-bright);
   border-radius: var(--border-radius-major);
@@ -46,7 +47,7 @@
 
 .contactField {
   background-color: rgb(17, 17, 17);
-  border: 1px solid var(--color-mustard);
+  border: 1px solid var(--color-honey);
   border-radius: 10px;
   font-size: clamp(10pt, 1.25vw, 18pt);
   padding: 0.75vh 0.5vw;
@@ -83,8 +84,9 @@
 }
 
 .submit.valid:hover {
-  background-color: var(--color-eggplant);
+  background-color: var(--color-green-bright);
   border-color: white;
+  filter: brightness(1.05);
 }
 
 .submit.valid:active {
@@ -92,14 +94,18 @@
 }
 
 .submit.invalid {
-  /* background-color: darkgray; */
-  background-color: rgb(33, 33, 33);
+  background-color: #2b2726;
+  border-color: var(--color-honey);
   pointer-events: none;
-  color: black;
+  color: var(--color-honey);
+  font-weight: 600;
+  opacity: 0.75;
 }
 
 .submit.valid {
-  background-color: var(--color-dusk);
+  background-color: var(--color-green-bright);
+  color: #0c0c0c;
+  font-weight: 600;
   cursor: pointer;
 }
 

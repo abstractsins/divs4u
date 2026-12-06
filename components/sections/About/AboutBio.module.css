@@ -1,6 +1,7 @@
 .bioRightWrapper {
   display: flex;
   flex-direction: column;
+  margin-bottom: 15vh;
 }
 
 .aboutTextContainer {
@@ -11,14 +12,14 @@
   border-radius: var(--border-radius-major);
   padding: 2vh 1vw;
   margin-top: 12vh;
-  margin-bottom: 15vh;
+  margin-bottom: 20vh;
 }
 
 /* paragraph */
 .lede {
   margin: 0;
-  font-size: clamp(0.4rem, 1.5vw, 2.5rem);
-  line-height: 2;
+  font-size: var(--font-size-fluid-about-heading);
+  line-height: var(--line-height-xl);
 }
 
 /* bullets */
@@ -30,7 +31,7 @@
   flex-direction: column;
   gap: 0.55rem;
   font-size: clamp(1rem, 1.25vw - 0.25rem, 1.5rem);
-  line-height: 1.5;
+  line-height: var(--line-height-lg);
 }
 
 .bioTextWrapper {
@@ -40,17 +41,17 @@
 }
 
 .bioText {
-  line-height: 1.5;
+  line-height: var(--line-height-lg);
   font-size: clamp(1rem, 1.1vw - 0.1rem, 1.5rem);
 }
 
 .bioHighlightGreen {
-  color: var(--color-green-bright);
+  color: var(--color-technology);
   font-weight: 600;
 }
 
 .bioHighlightPink {
-  color: var(--color-pink-hot);
+  color: var(--color-highlight);
   font-weight: 600;
 }
 
@@ -94,7 +95,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--color-green-bright);
+  color: var(--color-technology);
   transition: opacity 250ms ease;
 }
 
@@ -130,7 +131,7 @@
   border: 1px solid var(--color-blue);
   border-radius: 4px;
   font-size: 0.75rem;
-  line-height: 1;
+  line-height: var(--line-height-md);
   padding: 4px 6px;
   white-space: nowrap;
   transition: 100ms opacity 250ms ease;
@@ -193,7 +194,7 @@
 }
 
 .main-p strong {
-  color: var(--color-pink-hot);
+  color: var(--color-highlight);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -215,10 +216,10 @@
   }
 }
 
-.engineeringSectionTitle {
-  font-size: clamp(0.4rem, 1.5vw, 2.5rem);
+.aboutSubSectionTitle {
+  font-size: var(--font-size-fluid-about-heading);
   /* font-size: 1.5rem; */
-  color: var(--color-pink-hot);
+  color: var(--color-highlight);
   margin-bottom: 2rem;
 }
 
@@ -231,7 +232,20 @@
   flex-wrap: wrap;
   width: calc(50vw - 15px);
   gap: 15px;
+  margin-bottom: 20vh;
   /* height: 55vh; */
+}
+
+.impactTextContainer {
+  border: 3px solid transparent;
+  display: flex;
+  align-self: center;
+  justify-content: center;
+  align-content: space-around;
+  flex-wrap: wrap;
+  width: calc(50vw - 15px);
+  gap: 15px;
+  margin-bottom: 15vh;
 }
 
 .engineeringPanel {
@@ -242,9 +256,40 @@
 }
 
 .engineeringPanelIconContainer {
-  color: var(--color-green-bright);
+  color: var(--color-technology);
 }
 .engineeringPanelTitle {
   font-weight: bold;
   margin: 5px 0;
+}
+
+.impactPanel {
+  border-radius: var(--border-radius-major);
+  border: 1px solid var(--color-teal);
+  width: calc(25vw - 45px);
+  padding: 15px;
+}
+
+.impactPanelLeading {
+  font-size: clamp(2rem, 3.25vw, 4rem);
+  font-weight: 700;
+  line-height: var(--line-height-md);
+}
+
+.impactPanelTitle {
+  font-weight: 700;
+  font-size: var(--font-size-fluid-project-status);
+  margin: 0.6rem 0 0.4rem;
+}
+
+.impactPanelText {
+  font-size: var(--font-size-fluid-project-meta);
+  line-height: var(--line-height-lg);
+}
+
+.impactPanelLeading.tech {
+  color: var(--color-technology);
+}
+.impactPanelLeading.emphasis {
+  color: var(--color-highlight);
 }

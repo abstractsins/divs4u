@@ -112,7 +112,7 @@
 
     font-family: monospace;
     font-weight: bold;
-    font-size: var(--font-size-xlg);
+    font-size: var(--font-size-xl);
     letter-spacing: var(--letter-spacing-wide);
 
     padding: 15px;
