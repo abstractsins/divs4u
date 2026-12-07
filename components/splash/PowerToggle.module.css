@@ -17,10 +17,19 @@
   padding: 16px;
   perspective: 700px;
   rotate: 90deg;
+  position: relative;
 }
 
 .switch input {
-  display: none;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.switch input:focus + .button {
+  outline: 3px solid white;
+  outline-offset: 5px;
 }
 
 .switch input:checked + .button {
@@ -172,6 +181,17 @@
 @keyframes light-off {
   0% {
     opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .switch input:checked + .button .light,
+    .switch .light {
+      animation: none;
+    }
+
+    .switch input:checked + .button .light {
+      opacity: 1;
+    }
   }
 
   80% {

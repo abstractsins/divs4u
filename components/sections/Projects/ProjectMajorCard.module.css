@@ -10,6 +10,18 @@
   padding: 2vh 1vw;
 }
 
+.projectCardWrapper:focus-within {
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .projectCardWrapper {
+    transform: none;
+  }
+}
+
 @media (max-width: 1500px) {
   .projectCardWrapper {
     width: 1100px;
@@ -39,12 +51,25 @@
   justify-content: center;
 }
 
-.titles h2 {
+.titles h3 {
   font-size: clamp(18pt, 2vw, 42pt);
 }
 
-.titles h3 {
+.gainsTitle {
+  font-family: var(--font-gains);
+}
+
+.puckTitle {
+  font-family: var(--font-rubik-glitch);
+}
+
+.recipeTitle {
+  font-family: var(--font-pacifico);
+}
+
+.titles p {
   font-size: clamp(14pt, 1.5vw, 22pt);
+  font-weight: bold;
 }
 
 .rightHalf {

@@ -9,7 +9,7 @@ import { contact } from "@/app/content/strings";
 export default function Connect() {
   return (
     <div className={styles.wrapper}>
-      <span className={styles.title}>{contact.otherLinksLabel}</span>
+      <h3 className={styles.title}>{contact.otherLinksLabel}</h3>
 
       <Link target="_new" href={"https://github.com/abstractsins"}>
         <Image

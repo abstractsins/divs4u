@@ -10,7 +10,13 @@ export default function InstructionTitle({ onActivate }: Props) {
   const [isReady, setReady] = useState(false);
 
   useEffect(() => {
-    setTimeout(() => setReady(true), 9000);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setReady(true);
+      return;
+    }
+
+    const timer = setTimeout(() => setReady(true), 9000);
+    return () => clearTimeout(timer);
   }, []);
 
   return (
@@ -19,7 +25,7 @@ export default function InstructionTitle({ onActivate }: Props) {
         <>
           {/* DESKTOP */}
           <span
-            className={`font-title ${styles.sub} ${styles.command} ${styles.commandDesktop}`}
+            className={`${styles.sub} ${styles.command} ${styles.commandDesktop}`}
           >
             Scroll To Continue
           </span>
@@ -27,7 +33,7 @@ export default function InstructionTitle({ onActivate }: Props) {
           {/* MOBILE */}
           <button
             type="button"
-            className={`font-title ${styles.sub} ${styles.command} ${styles.commandMobile} ${styles.commandTrigger}`}
+            className={`${styles.sub} ${styles.command} ${styles.commandMobile} ${styles.commandTrigger}`}
             aria-label="Scroll down"
             onClick={onActivate}
           >

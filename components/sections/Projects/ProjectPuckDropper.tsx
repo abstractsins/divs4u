@@ -34,8 +34,8 @@ export default function ProjectPuckDropper({ id, className }: Props) {
       <div className={styles.rightHalf}>
         <div className={styles.middle}>
           <div className={styles.titles}>
-            <h2 className="font-puck">Puck Dropper</h2>
-            <h3>2D Physics Game made with C++</h3>
+            <h3 className={styles.puckTitle}>Puck Dropper</h3>
+            <p>2D Physics Game made with C++</p>
           </div>
           <div className={styles.logos}>
             <span>

@@ -1,7 +1,7 @@
 .bioRightWrapper {
   display: flex;
   flex-direction: column;
-  margin-bottom: 15vh;
+  margin-bottom: 33vh;
 }
 
 .aboutTextContainer {
@@ -11,7 +11,7 @@
   width: 50vw;
   border-radius: var(--border-radius-major);
   padding: 2vh 1vw;
-  margin-top: 12vh;
+  margin-top: 60px;
   margin-bottom: 20vh;
 }
 
@@ -211,6 +211,46 @@
 }
 
 @media (max-width: 768px) {
+  .bioRightWrapper {
+    margin-bottom: 4rem;
+  }
+
+  .aboutTextContainer {
+    width: 100%;
+    margin-top: 2rem;
+    margin-bottom: 4rem;
+    padding: 1rem;
+  }
+
+  .bioBottom {
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .logosContainer {
+    align-self: flex-start;
+    justify-content: flex-start;
+    max-width: none;
+    font-size: clamp(1.3rem, 7vw, 2rem);
+  }
+
+  .aboutSubSectionTitle {
+    margin-bottom: 1rem;
+    text-align: center;
+  }
+
+  .engineeringTextContainer,
+  .impactTextContainer {
+    width: 100%;
+    margin-bottom: 4rem;
+    gap: 0.9rem;
+  }
+
+  .engineeringPanel,
+  .impactPanel {
+    width: 100%;
+  }
+
   .panel {
     border-radius: 16px;
   }
@@ -218,6 +258,7 @@
 
 .aboutSubSectionTitle {
   font-size: var(--font-size-fluid-about-heading);
+  font-weight: normal;
   /* font-size: 1.5rem; */
   color: var(--color-highlight);
   margin-bottom: 2rem;
@@ -225,6 +266,7 @@
 
 .engineeringTextContainer {
   border: 3px solid transparent;
+  border-radius: var(--border-radius-major);
   display: flex;
   align-self: center;
   justify-content: center;
@@ -232,12 +274,15 @@
   flex-wrap: wrap;
   width: calc(50vw - 15px);
   gap: 15px;
+  padding: 2vh 1vw;
   margin-bottom: 20vh;
   /* height: 55vh; */
 }
 
 .impactTextContainer {
-  border: 3px solid transparent;
+  /* background-color: var(--color-card-surface); */
+  border: 3px solid var(--color-teal);
+  border-radius: var(--border-radius-major);
   display: flex;
   align-self: center;
   justify-content: center;
@@ -246,6 +291,7 @@
   width: calc(50vw - 15px);
   gap: 15px;
   margin-bottom: 15vh;
+  padding: 2vh 1vw;
 }
 
 .engineeringPanel {
@@ -264,8 +310,10 @@
 }
 
 .impactPanel {
+  background-color: var(--color-card-surface);
   border-radius: var(--border-radius-major);
   border: 1px solid var(--color-teal);
+  border: 1px solid transparent;
   width: calc(25vw - 45px);
   padding: 15px;
 }

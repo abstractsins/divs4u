@@ -220,7 +220,7 @@ export const impact: AppStrings["impact"] = {
       key: ImpactKey.Recognition,
       theme: HighlightCategory.Emphasis,
       title: "Engineering recognition",
-      bodyText: "Employee Spotlight — March 2026.",
+      bodyText: "Spotlight Award — March 2026 (DecisionPoint).",
     },
     {
       key: ImpactKey.Beyond,

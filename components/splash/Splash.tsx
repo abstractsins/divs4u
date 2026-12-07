@@ -8,6 +8,7 @@ import styles from "./Splash.module.css";
 import InstructionTitle from "./InstructionTitle";
 
 import { getFirstMainContentSectionId, Sections } from "@/constants";
+import { navigateToSection } from "@/utils/sectionNavigation";
 // import { useRouter } from 'next/router';
 
 export default function Splash() {
@@ -31,15 +32,7 @@ export default function Splash() {
     const firstSectionId = getFirstMainContentSectionId();
     if (!firstSectionId) return;
 
-    const el = document.getElementById(firstSectionId);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-
-    const navLink = document.querySelector<HTMLElement>(
-      `[data-nav-link="${firstSectionId}"]`,
-    );
-    navLink?.focus({ preventScroll: true });
+    navigateToSection(firstSectionId);
   }, []);
 
   // Fade scanlines with scroll, and also fade to 0 when power is off
@@ -72,7 +65,7 @@ export default function Splash() {
   return (
     <>
       <div id={Sections.Hero} className={styles.splashContainer}>
-        <div className={`flex items-center ${styles.toggleName}`}>
+        <div className={styles.toggleName}>
           <PowerToggle handleToggle={handleToggle} checked={isToggled} />
           {(hasBooted || isPowerOn) && <BootName isPowerOn={isPowerOn} />}
         </div>
@@ -80,7 +73,7 @@ export default function Splash() {
         {hasBooted && isPowerOn && (
           <>
             <SplashSubTitles isPowerOn={isPowerOn} name={NAME} />
-            <div className="flex w-[100%]">
+            <div className={styles.instructionContainer}>
               <InstructionTitle onActivate={continueToFirstSection} />
             </div>
           </>

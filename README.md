@@ -18,9 +18,11 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
+Styling uses CSS Modules and global CSS.
+
 ## Site section blueprint
 
-Navigation links, rendered sections, and Enter/Shift+Enter section navigation are all driven by `siteSectionBlueprint` in `constants.ts`.
+Navigation links and rendered sections are driven by `siteSectionBlueprint` in `constants.ts`. Activating a navigation button scrolls to the section while keeping focus on the desktop button or returning it to the mobile menu toggle.
 
 If you want to turn a section on/off, comment/uncomment that section entry in the blueprint (for example the `Projects` entry).
 

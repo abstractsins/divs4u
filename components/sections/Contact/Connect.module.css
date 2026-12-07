@@ -13,6 +13,7 @@
 
 .title {
   font-size: clamp(14pt, 1vw + 1rem, 22pt);
+  font-weight: normal;
 }
 
 .logo {

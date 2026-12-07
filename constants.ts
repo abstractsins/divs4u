@@ -18,7 +18,6 @@ export const siteSectionBlueprint: SiteSection[] = [
     label: Sections.About,
     renderInMainContent: true,
   },
-  // { id: Sections.Projects.toLowerCase() as Sections, label: Sections.Projects, renderInMainContent: true },
   {
     id: Sections.Contact,
     label: Sections.Contact,
@@ -131,6 +130,16 @@ export const animationControls = {
       BOOT_PHASE_MS: 2700,
       LINES_START_VAR: 200,
       LINE_STAGGER: 140,
+    },
+  },
+  about: {
+    typeBox: {
+      LETTER_DELAY_MS: 45,
+      LINE_PAUSE_MS: 650,
+      INITIAL_IDLE_MS: 3500,
+      CURSOR_BLINK_MS: 550,
+      REDUCED_MOTION_LINE_PAUSE_MS: 300,
+      HEIGHT_TRANSITION_MS: 280,
     },
   },
   contact: {

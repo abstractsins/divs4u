@@ -1,6 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import {
+  type CSSProperties,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+import { animationControls } from "@/constants";
 import styles from "./TypeBox.module.css";
 
 type Props = {
@@ -12,130 +20,138 @@ type Props = {
   initialIdle?: number;
 };
 
+const DESKTOP_MAX_LINES = 8;
+const TABLET_MAX_LINES = 6;
+const MOBILE_MAX_LINES = 5;
+const MOBILE_BREAKPOINT_PX = 768;
+const TABLET_BREAKPOINT_PX = 1550;
+
+const trimToLines = (s: string, max: number) => {
+  const parts = s.split("\n");
+  const kept = parts.slice(Math.max(0, parts.length - max));
+  return kept.join("\n");
+};
+
 export default function TypeBox({
   active,
   data,
-  speed = 45,
-  linePause = 650,
+  speed = animationControls.about.typeBox.LETTER_DELAY_MS,
+  linePause = animationControls.about.typeBox.LINE_PAUSE_MS,
   minHeight = 15,
-  initialIdle = 3500,
+  initialIdle = animationControls.about.typeBox.INITIAL_IDLE_MS,
 }: Props) {
   const boxRef = useRef<HTMLDivElement>(null);
   const linesRef = useRef<HTMLDivElement>(null);
-  const MAX_LINES = 6;
+  const textRef = useRef("");
+  const [maxLines, setMaxLines] = useState(DESKTOP_MAX_LINES);
+
+  const typeboxWidthCh = useMemo(() => {
+    const longestRaw = Math.max(0, ...data.map((line) => line.length));
+    return Math.max(24, longestRaw + 3);
+  }, [data]);
 
   // live text & cursor
   const [text, setText] = useState("");
   const [cursorOn, setCursorOn] = useState(true);
 
-  // computed cap = “space from box top to parent bottom”
-  const capRef = useRef<number>(minHeight);
   // remembers the highest height ever used so we never shrink
   const lastHeightRef = useRef<number>(minHeight);
 
-  // compute how tall we’re allowed to be (to the bottom of parent)
-  const computeCap = () => {
-    const box = boxRef.current;
-    if (!box || !box.parentElement) return;
-
-    const parent = box.parentElement as HTMLElement;
-
-    const parentRect = parent.getBoundingClientRect();
-    const boxRect = box.getBoundingClientRect();
-
-    const parentCS = getComputedStyle(parent);
-    const parentPadBottom = parseFloat(parentCS.paddingBottom) || 0;
-
-    // space available from the top of the box to the inner bottom of parent
-    const available = Math.max(
-      minHeight,
-      parentRect.bottom - parentPadBottom - boxRect.top,
-    );
-
-    capRef.current = available;
-    // if we already grew beyond min, keep that height (monotonic)
-    if (lastHeightRef.current > available) {
-      lastHeightRef.current = available;
-    }
-  };
-
   // set height (monotonic) and scroll if overflowing
-  const applyHeight = () => {
+  const applyHeight = useCallback(() => {
     const box = boxRef.current;
     const inner = linesRef.current;
     if (!box || !inner) return;
 
-    const cs = getComputedStyle(box);
-    const padY = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+    const boxCS = getComputedStyle(box);
+    const innerCS = getComputedStyle(inner);
+    const padY =
+      parseFloat(boxCS.paddingTop) + parseFloat(boxCS.paddingBottom);
     const borderY =
-      parseFloat(cs.borderTopWidth) + parseFloat(cs.borderBottomWidth);
+      parseFloat(boxCS.borderTopWidth) + parseFloat(boxCS.borderBottomWidth);
+    const lineHeight =
+      parseFloat(innerCS.lineHeight) ||
+      (parseFloat(innerCS.fontSize) || 16) * 1.35;
 
     const content = inner.scrollHeight + padY + borderY;
-    const cap = capRef.current;
+    const cap = Math.max(minHeight, lineHeight * maxLines + padY + borderY);
 
     // desired height = min(content, cap), but never less than we've already grown to
     const desired = Math.max(lastHeightRef.current, Math.min(content, cap));
     lastHeightRef.current = desired;
 
     box.style.height = `${desired}px`;
+    box.style.top = "";
+    box.style.marginBottom = "";
 
     // if content exceeds our cap, keep newest text visible
     if (content > cap) {
       box.scrollTop = box.scrollHeight;
     }
-  };
-  const trimToLines = (s: string, max = MAX_LINES) => {
-    // split, drop the trailing "" that comes after a final '\n'
-    const parts = s.split("\n");
-    if (parts[parts.length - 1] === "") parts.pop();
-    const kept = parts.slice(Math.max(0, parts.length - max));
-    return kept.join("\n") + "\n"; // keep a single trailing newline
-  };
+  }, [maxLines, minHeight]);
 
-  // observe parent & content size; recompute cap and apply height after paint
+  // observe content size; apply height after paint
   useEffect(() => {
     const box = boxRef.current;
     if (!box) return;
 
-    computeCap();
     applyHeight();
 
-    const parent = box.parentElement as HTMLElement | null;
     const inner = linesRef.current;
 
     const ro = new ResizeObserver(() => {
       requestAnimationFrame(() => {
-        computeCap();
         applyHeight();
       });
     });
 
-    if (parent) ro.observe(parent);
     if (inner) ro.observe(inner);
     ro.observe(document.documentElement); // handle viewport resize
 
-    const onScroll = () => {
-      // parent might move (sticky headers, layout shifts)
-      requestAnimationFrame(() => {
-        computeCap();
-        applyHeight();
-      });
-    };
-    window.addEventListener("resize", onScroll);
-    window.addEventListener("scroll", onScroll, { passive: true });
+    const onResize = () => requestAnimationFrame(applyHeight);
+    window.addEventListener("resize", onResize);
 
     return () => {
       ro.disconnect();
-      window.removeEventListener("resize", onScroll);
-      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onResize);
     };
-  }, [minHeight]);
+  }, [applyHeight]);
 
   // cursor blink
   useEffect(() => {
-    const id = setInterval(() => setCursorOn((v) => !v), 550);
+    const id = setInterval(
+      () => setCursorOn((v) => !v),
+      animationControls.about.typeBox.CURSOR_BLINK_MS,
+    );
     return () => clearInterval(id);
   }, []);
+
+  useEffect(() => {
+    textRef.current = text;
+  }, [text]);
+
+  useEffect(() => {
+    const updateViewport = () => {
+      const currentWidth = window.innerWidth;
+      setMaxLines(
+        currentWidth <= MOBILE_BREAKPOINT_PX
+          ? MOBILE_MAX_LINES
+          : currentWidth <= TABLET_BREAKPOINT_PX
+            ? TABLET_MAX_LINES
+            : DESKTOP_MAX_LINES,
+      );
+    };
+
+    updateViewport();
+    window.addEventListener("resize", updateViewport);
+    return () => {
+      window.removeEventListener("resize", updateViewport);
+    };
+  }, []);
+
+  useEffect(() => {
+    setText((current) => trimToLines(current, maxLines));
+  }, [maxLines]);
 
   // typewriter loop (kept simple; height is handled by observers)
   useEffect(() => {
@@ -154,22 +170,21 @@ export default function TypeBox({
     };
 
     const typeOneLine = async (raw: string) => {
-      const line = `> ${raw}`;
+      const line = `> ${raw};`;
+      const lineWithPrefix = textRef.current ? `\n${line}` : line;
 
       if (prefersReduced) {
-        setText((t) => trimToLines(t + line + "\n"));
+        setText((t) => trimToLines(t ? `${t}\n${line}` : line, maxLines));
         requestAnimationFrame(applyHeight);
-        await wait(300);
+        await wait(animationControls.about.typeBox.REDUCED_MOTION_LINE_PAUSE_MS);
         return;
       }
 
-      for (let i = 0; i < line.length && !cancelled; i++) {
-        setText((t) => t + line[i]);
+      for (let i = 0; i < lineWithPrefix.length && !cancelled; i++) {
+        setText((t) => trimToLines(t + lineWithPrefix[i], maxLines));
         requestAnimationFrame(applyHeight);
         await wait(speed);
       }
-      setText((t) => trimToLines(t + "\n"));
-      requestAnimationFrame(applyHeight);
       await wait(linePause);
     };
 
@@ -180,7 +195,7 @@ export default function TypeBox({
 
       while (!cancelled) {
         const nextLine = pickRandomLine();
-        await typeOneLine(nextLine + ";");
+        await typeOneLine(nextLine);
         recentLines.push(nextLine);
         if (recentLines.length > RECENT_WINDOW) {
           recentLines.shift();
@@ -191,18 +206,29 @@ export default function TypeBox({
     return () => {
       cancelled = true;
     };
-  }, [active, data, speed, linePause, initialIdle]);
+  }, [active, data, speed, linePause, initialIdle, applyHeight, maxLines]);
+
+  const boxStyle = useMemo(
+    () =>
+      ({
+        "--typebox-width-ch": `${typeboxWidthCh}`,
+        "--typebox-height-transition": `${animationControls.about.typeBox.HEIGHT_TRANSITION_MS}ms`,
+      }) as CSSProperties,
+    [typeboxWidthCh],
+  );
 
   return (
     <div
       ref={boxRef}
       className={`about-fade-animation ${styles.bioSkillsTypeboxContainer}`}
-      aria-live="polite"
+      tabIndex={-1}
+      aria-hidden="true"
+      style={boxStyle}
     >
-      <div ref={linesRef} className={`font-mono ${styles.lines}`}>
+      <div ref={linesRef} className={styles.lines}>
         {text}
         <span
-          className={`font-mono ${styles.cursor}`}
+          className={styles.cursor}
           aria-hidden="true"
           style={{ opacity: cursorOn ? 1 : 0 }}
         />

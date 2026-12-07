@@ -1,5 +1,12 @@
 .toggleName {
+  display: flex;
+  align-items: center;
   min-height: 240px;
+}
+
+.instructionContainer {
+  display: flex;
+  width: 100%;
 }
 
 .splashContainer {
@@ -43,6 +50,13 @@
 @keyframes scan-through {
   from {
     transform: translateY(-100%);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scanlines.active {
+      animation: none;
+      transform: none;
+    }
   }
 
   /* off-screen top */

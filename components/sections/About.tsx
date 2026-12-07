@@ -23,7 +23,7 @@ export default function About() {
     if (!boxRef.current) return;
     const st = ScrollTrigger.create({
       trigger: boxRef.current,
-      start: "top 80%",
+      start: "top bottom",
       once: true,
       onEnter: () => setTypeOn(true),
     });
@@ -32,6 +32,9 @@ export default function About() {
 
   return (
     <section id={Sections.About} className={styles.aboutContainer}>
+      <h2 id="about-bio-title" className="sr-only">
+        About Daniel
+      </h2>
       <div className={styles.aboutBody}>
         <div className={styles.bioLeft}>
           <div

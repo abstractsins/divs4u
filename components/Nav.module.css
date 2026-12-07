@@ -65,6 +65,7 @@
   background-color: var(--color-dusk);
   opacity: 0.85;
   cursor: pointer;
+  border: 0;
 }
 
 .hamburgerWrapper {
@@ -86,6 +87,10 @@
   right: 10px;
   font-size: var(--font-size-lg);
   font-size: 1.75rem;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
 }
 
 @media (max-width: 768px) {
@@ -98,26 +103,32 @@
     top: 15px;
     right: 15px;
     z-index: 4;
+    display: flex;
   }
 
   .mobileNavOverlay {
-    background-color: var(--color-plum);
+    background-color: var(--color-plum-semi);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+    backdrop-filter: blur(12px) saturate(140%);
+    border-right: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.35);
 
     flex-direction: column;
     justify-content: space-around;
 
     position: fixed;
-    top: 0;
-    left: 0;
+    inset: 0 auto 0 0;
 
     font-family: monospace;
     font-weight: bold;
     font-size: var(--font-size-xl);
     letter-spacing: var(--letter-spacing-wide);
 
+    box-sizing: border-box;
     padding: 15px;
-    height: 100vh;
     width: 250px;
+    overflow: hidden;
+    overscroll-behavior: contain;
 
     /* opacity: 0.85; */
     z-index: 3;
@@ -151,11 +162,4 @@
     border-color: var(--color-teal);
   }
 
-  .navMobile.hidden {
-    display: none;
-  }
-
-  .navMobile.visible {
-    display: flex;
-  }
 }

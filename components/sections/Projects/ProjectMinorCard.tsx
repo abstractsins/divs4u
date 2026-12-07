@@ -45,8 +45,8 @@ export default function ProjectMinorCard({
       </div>
       <div className={styles.rightHalf}>
         <div className={styles.titles}>
-          <h2>{title}</h2>
-          <h3>{subtitle}</h3>
+          <h3>{title}</h3>
+          <p>{subtitle}</p>
         </div>
         <div className={styles.link}>
           <ProjectCardLink linkType={linkType} link={link} />

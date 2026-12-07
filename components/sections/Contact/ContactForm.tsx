@@ -12,7 +12,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 import ScreenGuard from "@/components/ui/ScreenGuard";
 import Loaded from "@/components/ui/Loaded";
-import { animationControls } from "@/constants";
+import { animationControls, Sections } from "@/constants";
+import { getScrollBehavior } from "@/utils/sectionNavigation";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -41,11 +42,13 @@ export default function ContactForm() {
   const formRef = useRef<HTMLFormElement>(null);
   const isFlipLockedRef = useRef(false);
   const flipAnimationRef = useRef<gsap.core.Tween | null>(null);
+  const flipTargetRef = useRef<0 | 180 | null>(null);
   const contactTriggerRef = useRef<ScrollTrigger | null>(null);
   const isContactInViewRef = useRef(false);
+  const isTabPressedRef = useRef(false);
+  const focusScrollFrameRef = useRef<number | null>(null);
 
   const [formError, setFormError] = useState<FormError | undefined>();
-  const [isFormAwake, setFormAwake] = useState(false);
   const [isFormFocused, setFormFocused] = useState(false);
 
   const [isSubmitWaiting, setSubmitWaiting] = useState(false);
@@ -53,10 +56,37 @@ export default function ContactForm() {
   const [formState, setFormState] = useState<ContactForm>(emptyForm);
 
   const [showLoaded, setShowLoaded] = useState(false);
+  const isFormAwake = !!(formState.name && formState.email && formState.message);
+  const isSubmitDisabled = !isFormAwake || isSubmitWaiting;
   const isFormEmpty = Object.values(formState).every(
     (value) => value.length === 0,
   );
   const isFlipLocked = isFormFocused || !isFormEmpty;
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Tab") isTabPressedRef.current = true;
+    };
+    const handleKeyUp = (event: KeyboardEvent) => {
+      if (event.key === "Tab") isTabPressedRef.current = false;
+    };
+    const clearTabPressed = () => {
+      isTabPressedRef.current = false;
+    };
+
+    window.addEventListener("keydown", handleKeyDown, true);
+    window.addEventListener("keyup", handleKeyUp, true);
+    window.addEventListener("blur", clearTabPressed);
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown, true);
+      window.removeEventListener("keyup", handleKeyUp, true);
+      window.removeEventListener("blur", clearTabPressed);
+      if (focusScrollFrameRef.current !== null) {
+        cancelAnimationFrame(focusScrollFrameRef.current);
+      }
+    };
+  }, []);
 
   const validate = (s: ContactForm): Validity => ({
     name: checkNameInput(s.name) && printableUnicode(s.name),
@@ -75,6 +105,7 @@ export default function ContactForm() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSubmitDisabled) return;
 
     const v = validate(formState);
 
@@ -135,10 +166,21 @@ export default function ContactForm() {
   emailjs.init(publicKey);
 
   const rotateCard = (rotationY: 0 | 180) => {
+    if (
+      flipAnimationRef.current &&
+      flipAnimationRef.current.progress() < 1 &&
+      flipTargetRef.current === rotationY
+    ) {
+      return;
+    }
+
     flipAnimationRef.current?.kill();
+    flipTargetRef.current = rotationY;
     flipAnimationRef.current = gsap.to("#contact-wrapper", {
       rotationY,
-      duration: animationControls.contact.flip.DURATION_S,
+      duration: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? 0
+        : animationControls.contact.flip.DURATION_S,
       ease: "power2.inOut",
       overwrite: "auto",
     });
@@ -199,19 +241,10 @@ export default function ContactForm() {
       contactTriggerRef.current = null;
       flipAnimationRef.current?.kill();
       flipAnimationRef.current = null;
+      flipTargetRef.current = null;
       ctx.revert();
     };
   }, []);
-
-  // *--------------------- Form Validity --------------------------- //
-
-  useEffect(() => {
-    setFormAwake(!!(formState.name && formState.email && formState.message));
-  }, [formState]);
-
-  const formInputFocusHandler = (event: React.FormEvent<HTMLInputElement>) => {
-    event.currentTarget.scrollIntoView({ block: "start" });
-  };
 
   return (
     <div>
@@ -233,7 +266,62 @@ export default function ContactForm() {
             ref={formRef}
             id={"contactForm"}
             className={styles.form}
-            onFocusCapture={() => setFormFocused(true)}
+            noValidate={isSubmitDisabled}
+            onFocusCapture={(event) => {
+              setFormFocused(true);
+              if (focusScrollFrameRef.current !== null) {
+                cancelAnimationFrame(focusScrollFrameRef.current);
+                focusScrollFrameRef.current = null;
+              }
+              if (!isTabPressedRef.current) return;
+
+              const section = event.currentTarget.closest(
+                `section#${Sections.Contact}`,
+              );
+              if (!section) {
+                console.error("Contact section was not found.");
+                return;
+              }
+              const focusTarget = event.target;
+              focusScrollFrameRef.current = requestAnimationFrame(() => {
+                focusScrollFrameRef.current = null;
+                if (
+                  !(focusTarget instanceof HTMLElement) ||
+                  document.activeElement !== focusTarget
+                ) {
+                  return;
+                }
+
+                const sectionTop = section.getBoundingClientRect().top;
+                const focusRect = focusTarget.getBoundingClientRect();
+                const offset =
+                  parseFloat(getComputedStyle(section).scrollMarginTop) || 0;
+                const focusBottomWhenAligned =
+                  focusRect.bottom - sectionTop + offset;
+                const focusTopWhenAligned = focusRect.top - sectionTop + offset;
+                const focusGap = 8;
+
+                if (
+                  focusBottomWhenAligned <= window.innerHeight - focusGap &&
+                  focusTopWhenAligned >= offset
+                ) {
+                  section.scrollIntoView({
+                    behavior: getScrollBehavior(),
+                    block: "start",
+                  });
+                } else {
+                  const top =
+                    focusTopWhenAligned < offset ||
+                    focusRect.height > window.innerHeight - offset - focusGap
+                      ? window.scrollY + focusRect.top - offset - focusGap
+                      : window.scrollY +
+                        focusRect.bottom -
+                        window.innerHeight +
+                        focusGap;
+                  window.scrollTo({ top, behavior: getScrollBehavior() });
+                }
+              });
+            }}
             onBlurCapture={(e) => {
               const nextFocused = e.relatedTarget as Node | null;
               if (!e.currentTarget.contains(nextFocused)) {
@@ -246,16 +334,27 @@ export default function ContactForm() {
 
             {/* //* --------------------NAME-------------------- // */}
             <div className={styles.formRow}>
-              <div className="flex">
-                <label className={styles.formLabel}>Name</label>
+              <div className={styles.formLabelRow}>
+                <label htmlFor="contact-name" className={styles.formLabel}>
+                  Name
+                </label>
                 {formError && formError.field === "name" && (
-                  <div className={styles.errorWrapper}>
+                  <div
+                    id="contact-name-error"
+                    role="alert"
+                    className={styles.errorWrapper}
+                  >
                     <span className={styles.errorText}>{formError.msg}</span>
                   </div>
                 )}
               </div>
               <input
+                id="contact-name"
                 name="name"
+                aria-invalid={formError?.field === "name" || undefined}
+                aria-describedby={
+                  formError?.field === "name" ? "contact-name-error" : undefined
+                }
                 required
                 type="text"
                 maxLength={100}
@@ -264,22 +363,34 @@ export default function ContactForm() {
                 onChange={(e) =>
                   setFormState((prev) => ({ ...prev, name: e.target.value }))
                 }
-                onFocus={formInputFocusHandler}
               />
             </div>
 
             {/* //* --------------------EMAIL-------------------- // */}
             <div className={styles.formRow}>
-              <div className="flex">
-                <label className={styles.formLabel}>Email</label>
+              <div className={styles.formLabelRow}>
+                <label htmlFor="contact-email" className={styles.formLabel}>
+                  Email
+                </label>
                 {formError && formError.field === "email" && (
-                  <div className={styles.errorWrapper}>
+                  <div
+                    id="contact-email-error"
+                    role="alert"
+                    className={styles.errorWrapper}
+                  >
                     <span className={styles.errorText}>{formError.msg}</span>
                   </div>
                 )}
               </div>
               <input
+                id="contact-email"
                 name="email"
+                aria-invalid={formError?.field === "email" || undefined}
+                aria-describedby={
+                  formError?.field === "email"
+                    ? "contact-email-error"
+                    : undefined
+                }
                 required
                 type="text"
                 maxLength={100}
@@ -296,16 +407,29 @@ export default function ContactForm() {
 
             {/* //* --------------------SUBJECT-------------------- // */}
             <div className={styles.formRow}>
-              <div className="flex">
-                <label className={styles.formLabel}>Subject</label>
+              <div className={styles.formLabelRow}>
+                <label htmlFor="contact-subject" className={styles.formLabel}>
+                  Subject
+                </label>
                 {formError && formError.field === "subject" && (
-                  <div className={styles.errorWrapper}>
+                  <div
+                    id="contact-subject-error"
+                    role="alert"
+                    className={styles.errorWrapper}
+                  >
                     <span className={styles.errorText}>{formError.msg}</span>
                   </div>
                 )}
               </div>
               <input
+                id="contact-subject"
                 name="subject"
+                aria-invalid={formError?.field === "subject" || undefined}
+                aria-describedby={
+                  formError?.field === "subject"
+                    ? "contact-subject-error"
+                    : undefined
+                }
                 type="text"
                 maxLength={100}
                 value={formState.subject}
@@ -319,15 +443,28 @@ export default function ContactForm() {
 
             {/* //* --------------------MESSAGE-------------------- // */}
             <div className={styles.formRow}>
-              <div className="flex">
-                <label className={styles.formLabel}>Message</label>
+              <div className={styles.formLabelRow}>
+                <label htmlFor="contact-message" className={styles.formLabel}>
+                  Message
+                </label>
                 {formError && formError.field === "message" && (
-                  <div className={styles.errorWrapper}>
+                  <div
+                    id="contact-message-error"
+                    role="alert"
+                    className={styles.errorWrapper}
+                  >
                     <span className={styles.errorText}>{formError.msg}</span>
                   </div>
                 )}
               </div>
               <textarea
+                id="contact-message"
+                aria-invalid={formError?.field === "message" || undefined}
+                aria-describedby={
+                  formError?.field === "message"
+                    ? "contact-message-error"
+                    : undefined
+                }
                 required
                 name="message"
                 value={formState.message}
@@ -344,15 +481,17 @@ export default function ContactForm() {
               <input
                 type="submit"
                 value={"Submit"}
-                disabled={isSubmitWaiting}
-                className={`${styles.submit} ${isFormAwake && !isSubmitWaiting ? styles.valid : styles.invalid}`}
+                aria-disabled={isSubmitDisabled}
+                className={`${styles.submit} ${isSubmitDisabled ? styles.invalid : styles.valid}`}
               />
             </div>
           </form>
         </div>
 
         <div className={`${styles.face} ${styles.wrapperBack}`}>
-          <h1>@</h1>
+          <div className={styles.atSymbol} aria-hidden="true">
+            @
+          </div>
         </div>
       </div>
       <aside>Powered by EmailJS</aside>

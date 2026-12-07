@@ -24,25 +24,27 @@ export default function MainContent() {
 
   // GSAP Animation
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
     const ctx = gsap.context(() => {
       // set initial state (so it’s invisible until triggered)
       gsap.set(".about-fade-animation", {
-        autoAlpha: 0,
+        opacity: 0,
         y: 24,
         filter: "blur(6px)",
       });
 
       gsap.to(".about-fade-animation", {
-        autoAlpha: 1,
+        opacity: 1,
         y: 0,
         filter: "blur(0px)",
         duration: 1.25,
         ease: "power2.out",
         scrollTrigger: {
-          trigger: "#about",
+          trigger: `#${Sections.About}`,
           start: "top 40%",
           end: "+=500px",
-          toggleActions: "play pause resume reverse",
+          toggleActions: "play none resume reverse",
           // markers: true,
         },
       });

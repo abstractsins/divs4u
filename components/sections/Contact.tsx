@@ -10,10 +10,13 @@ export default function Contact() {
 
   return (
     <section id={Sections.Contact} className={styles.contactContainer}>
-      <div className={styles.contactSectionTitle}>
+      <h2 className="sr-only">
+        Contact Daniel
+      </h2>
+      <h3 className={styles.contactSectionTitle}>
         {prefix}{" "}
         <span className={styles.contactSectionTitleAccent}>{accent}</span>
-      </div>
+      </h3>
       <div className={styles.contactBody}>
         <ContactForm />
         <Connect />

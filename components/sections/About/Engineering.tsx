@@ -7,11 +7,12 @@ import {
   LuChartNoAxesCombined,
 } from "react-icons/lu";
 
-import styles from "./AboutBio.module.css";
 import Panel from "./EngineeringPanel";
 import { EngineeringKey, ImpactKey } from "@/constants";
 import { engineering } from "@/app/content/strings";
 import { IconType } from "react-icons";
+
+import styles from "./AboutBio.module.css";
 
 const panelIcons: Record<EngineeringKey, IconType> = {
   [EngineeringKey.Build]: LuBlocks,
@@ -25,9 +26,9 @@ const panelIcons: Record<EngineeringKey, IconType> = {
 export default function Engineering() {
   return (
     <>
-      <div className={styles.aboutSubSectionTitle}>
+      <h4 className={styles.aboutSubSectionTitle}>
         {engineering.sectionLabel}
-      </div>
+      </h4>
       <div
         id="engineering-text-container"
         className={styles.engineeringTextContainer}

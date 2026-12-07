@@ -32,8 +32,9 @@
   padding-bottom: 5vh;
 }
 
-.wrapperBack h1 {
+.atSymbol {
   font-size: clamp(24pt, 20vw, 240pt);
+  font-weight: bold;
 }
 
 .wrapperFront {
@@ -72,6 +73,10 @@
 .formLabel {
   display: flex;
   width: fit-content !important;
+}
+
+.formLabelRow {
+  display: flex;
 }
 
 .submit {

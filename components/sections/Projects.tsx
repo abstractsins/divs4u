@@ -30,23 +30,25 @@ gsap.registerPlugin(ScrollTrigger);
 export default function Projects() {
   // GSAP Animation
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
     const ctx = gsap.context(() => {
       // set initial state (so it’s invisible until triggered)
       gsap.set([".projectMajorCard", ".minor-row"], {
-        autoAlpha: 0,
+        opacity: 0,
         y: 0,
         filter: "blur(6px)",
       });
 
       gsap.to("#project-1", {
-        autoAlpha: 1,
+        opacity: 1,
         y: 0,
         x: 0,
         filter: "blur(0px)",
         duration: 1.25,
         ease: "power1.out",
         scrollTrigger: {
-          trigger: "#projects",
+          trigger: `#${Sections.Projects}`,
           start: "top 65%",
           end: "+=600px",
           toggleActions: "play none resume reverse",
@@ -55,7 +57,7 @@ export default function Projects() {
       });
 
       gsap.to("#project-2", {
-        autoAlpha: 1,
+        opacity: 1,
         y: 0,
         x: 0,
         filter: "blur(0px)",
@@ -71,7 +73,7 @@ export default function Projects() {
       });
 
       gsap.to("#project-3", {
-        autoAlpha: 1,
+        opacity: 1,
         y: 0,
         x: 0,
         filter: "blur(0px)",
@@ -87,7 +89,7 @@ export default function Projects() {
       });
 
       gsap.to("#project-4", {
-        autoAlpha: 1,
+        opacity: 1,
         y: 0,
         x: 0,
         filter: "blur(0px)",
@@ -103,7 +105,7 @@ export default function Projects() {
       });
 
       gsap.to("#project-5", {
-        autoAlpha: 1,
+        opacity: 1,
         y: 0,
         x: 0,
         filter: "blur(0px)",
@@ -119,7 +121,7 @@ export default function Projects() {
       });
 
       gsap.to("#project-6", {
-        autoAlpha: 1,
+        opacity: 1,
         y: 0,
         x: 0,
         filter: "blur(0px)",
@@ -142,6 +144,9 @@ export default function Projects() {
 
   return (
     <section id={Sections.Projects} className={styles.projectsContainer}>
+      <h2 className="sr-only">
+        Projects
+      </h2>
       <div className={styles.projectsBody}>
         <ProjectGainsDB id="project-1" className="projectMajorCard" />
         <ProjectPuckDropper id="project-2" className="projectMajorCard" />

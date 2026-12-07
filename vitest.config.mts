@@ -4,11 +4,6 @@ import { defineConfig } from "vitest/config";
 
 export default defineConfig({
   plugins: [react()],
-  // Prevent Vite from loading the Next.js/Tailwind postcss.config.mjs,
-  // whose string-based plugin format Vite cannot parse.
-  css: {
-    postcss: { plugins: [] },
-  },
   resolve: {
     alias: {
       "@": path.resolve(import.meta.dirname),

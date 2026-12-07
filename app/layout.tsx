@@ -14,6 +14,7 @@ import { arbutus, geistMono, geistSans, montserrat, sixtyfour } from "./fonts";
 
 //* STYLES
 import "./globals.css";
+import styles from "./layout.module.css";
 import { appMetadata } from "./content/strings";
 
 //* ------------------------------------------------------ //
@@ -43,7 +44,7 @@ export default function RootLayout({
   // * ----- RETURN ----- //
   return (
     <html lang="en">
-      <body className={`${fontVariables} antialiased`}>
+      <body className={`${fontVariables} ${styles.body}`}>
         {children}
         <SpeedInsights />
         <Analytics />

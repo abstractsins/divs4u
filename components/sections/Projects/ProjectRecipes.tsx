@@ -39,8 +39,8 @@ export default function ProjectRecipes({ id, className }: Props) {
       <div className={styles.rightHalf}>
         <div className={styles.middle}>
           <div className={styles.titles}>
-            <h2 className="font-pacifico">Recipe Box</h2>
-            <h3>Serverless Next.js Dashboard</h3>
+            <h3 className={styles.recipeTitle}>Recipe Box</h3>
+            <p>Serverless Next.js Dashboard</p>
           </div>
 
           <div className={styles.logos}>

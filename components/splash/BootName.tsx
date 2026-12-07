@@ -31,7 +31,7 @@ export default function BootName({ isPowerOn }: { isPowerOn: boolean }) {
       className={`${styles.bootWrap} ${!isPowerOn ? styles.off : ""}`}
       style={{ ["--cursor-delay" as string]: `${totalMs}ms` }}
     >
-      <h1 className={`font-title ${styles.bootLine}`}>
+      <h1 className={styles.bootLine}>
         <span className={styles.nameFirstLine}>
           {renderChars(MOBILE_LINE_ONE, 0)}
         </span>

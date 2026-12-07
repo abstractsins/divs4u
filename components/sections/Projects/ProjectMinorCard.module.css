@@ -76,12 +76,13 @@
   justify-content: center;
 }
 
-.titles h2 {
+.titles h3 {
   font-size: clamp(14pt, 1.25vw, 32pt);
 }
 
-.titles h3 {
+.titles p {
   font-size: var(--font-size-fluid-project-meta);
+  font-weight: bold;
 }
 
 .rightHalf {

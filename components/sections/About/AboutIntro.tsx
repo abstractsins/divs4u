@@ -45,10 +45,6 @@ export default function AboutIntro() {
   return (
     <div id="about-text-container" className={styles.aboutTextContainer}>
       <div className={`about-fade-animation`}>
-        <h3 id="about-bio-title" className="sr-only">
-          About Daniel
-        </h3>
-
         <AboutLede
           lede={bio.lede}
           main={bio.main}

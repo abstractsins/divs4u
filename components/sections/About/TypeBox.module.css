@@ -7,10 +7,11 @@
   /* needed for auto-scroll */
   -ms-overflow-style: none;
   scrollbar-width: none;
-  transition: height 280ms ease-in-out;
-  width: 415px;
+  transition: height var(--typebox-height-transition) ease-in-out;
+  width: max(415px, calc(var(--typebox-width-ch, 24) * 1ch));
+  max-width: 100%;
   padding: 15px;
-  margin: 5vh 0;
+  margin: 0;
 }
 
 .bioSkillsTypeboxContainer::-webkit-scrollbar {
@@ -36,4 +37,16 @@
   border-radius: 2px;
   transform: translateY(0.25em);
   margin-left: 0.1ch;
+}
+
+@media (max-width: 768px) {
+  .bioSkillsTypeboxContainer {
+    width: 90vw;
+    max-width: 90vw;
+  }
+
+  .lines {
+    font-size: clamp(0.78rem, 2.7vw, 0.9rem);
+    line-height: 1.35;
+  }
 }

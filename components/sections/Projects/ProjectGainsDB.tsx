@@ -41,8 +41,8 @@ export default function ProjectGainsDB({ id, className }: Props) {
       <div className={styles.rightHalf}>
         <div className={styles.middle}>
           <div className={styles.titles}>
-            <h2 className="font-gains">GainsDB.com</h2>
-            <h3>A Next.js Gym Tracking App</h3>
+            <h3 className={styles.gainsTitle}>GainsDB.com</h3>
+            <p>A Next.js Gym Tracking App</p>
           </div>
 
           <div className={styles.logos}>

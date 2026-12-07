@@ -1,57 +1,111 @@
-@import "tailwindcss";
-
 @import "./tokens/color.tokens.css";
 @import "./tokens/ui.tokens.css";
 @import "./tokens/font.tokens.css";
 
-* {
-  padding: 0;
-  margin: 0;
-  box-sizing: border-box;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-
-  --font-mont: var(--font-montserrat);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-title: var(--font-sixtyfour);
-  --font-slab: var(--font-arbutus-slab);
-  --font-gains: var(--font-gains);
-  --font-puck: var(--font-rubik-glitch);
-  --font-pacifico: var(--font-pacifico);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
   }
-}
 
-@media (prefers-color-scheme: light) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
   html {
-    scroll-behavior: auto;
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    font-family:
+      ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+      "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: inherit;
+  }
+
+  ul {
+    list-style: none;
+  }
+
+  img,
+  svg {
+    display: block;
+    vertical-align: middle;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  button,
+  input,
+  textarea {
+    font: inherit;
+    font-feature-settings: inherit;
+    font-variation-settings: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    border-radius: 0;
+    background-color: transparent;
+    opacity: 1;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  ::placeholder {
+    opacity: 1;
+    color: color-mix(in oklab, currentColor 50%, transparent);
+  }
+
+  button,
+  input[type="submit"] {
+    appearance: button;
+  }
+
+  [hidden]:not([hidden="until-found"]) {
+    display: none !important;
+  }
+}
+
+:root {
+  --background: #0a0a0a;
+  --foreground: #ededed;
 }
 
 html {
   scroll-behavior: smooth;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+  }
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-mont), Arial, Helvetica, sans-serif;
 }
 
 a {
@@ -69,22 +123,39 @@ a:active {
   filter: invert();
 }
 
+:focus-visible {
+  outline: 3px solid white;
+  border-color: white !important;
+  outline-offset: 3px;
+}
+
 section {
   display: flex;
   flex-direction: column;
   position: relative;
-  scroll-margin-top: 60px;
+  scroll-margin-top: var(--height-nav-desktop);
   height: 100%;
-  min-height: calc(100dvh - var(--height-header));
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 768px) {
+  section {
+    scroll-margin-top: 0;
+  }
 }
 
 aside {
   font-size: clamp(8pt, 0.6vw, 14pt);
   filter: opacity(0.6);
-}
-
-/* #project-3 {background-image: url(../public/images/);} */
-
-* {
-  /* border: 1px solid red; */
 }

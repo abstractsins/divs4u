@@ -3,6 +3,7 @@
 }
 
 .bootLine {
+  font-family: var(--font-sixtyfour);
   white-space: nowrap;
 }
 
@@ -231,12 +232,19 @@
     animation: none;
     color: #7cff7c;
     opacity: 1;
+    filter: none;
     text-shadow: none;
   }
 
   .bootCursor {
     animation: none;
     opacity: 1;
+  }
+
+  .off .bootLetter,
+  .off .bootCursor {
+    animation: none !important;
+    opacity: 0;
   }
 }
 

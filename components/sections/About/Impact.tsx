@@ -13,8 +13,11 @@ const panelIcons: Partial<Record<ImpactKey, IconType>> = {
 export default function Impact() {
   return (
     <>
-      <div className={styles.aboutSubSectionTitle}>{impact.sectionLabel}</div>
-      <div id="impact-text-container" className={styles.impactTextContainer}>
+      <h3 className={styles.aboutSubSectionTitle}>{impact.sectionLabel}</h3>
+      <div
+        id="impact-text-container"
+        className={styles.impactTextContainer}
+      >
         {impact.panels.map((panel) => {
           const Glyph = panelIcons[panel.key];
 

@@ -4,6 +4,7 @@
 
 /* each subtitle line “boots” as a unit */
 .sub {
+  font-family: var(--font-sixtyfour);
   /* width: 100%; */
   margin-top: clamp(2rem, 4.4vh, 4.4rem);
   font-size: clamp(1.1rem, 3.2vw, 2.2rem);
@@ -170,6 +171,18 @@
   cursor: pointer;
   line-height: inherit;
   color: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sub,
+  .command,
+  .commandMobile {
+    animation: none !important;
+    opacity: 1;
+    filter: none;
+    transform: none;
+    color: #e7e7e7;
+  }
 }
 
 @keyframes commandBoot {
