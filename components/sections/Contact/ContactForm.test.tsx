@@ -96,6 +96,49 @@ it("labels the fields and associates validation errors with the affected field",
   expect(screen.getByRole("alert")).toHaveTextContent("Email is invalid");
 });
 
+it("removes leading whitespace from every editable field", () => {
+  vi.stubGlobal("matchMedia", vi.fn().mockReturnValue({ matches: true }));
+  render(<ContactForm />);
+
+  for (const name of ["Name", "Email", "Subject", "Message"]) {
+    const field = screen.getByRole("textbox", { name });
+    fireEvent.change(field, { target: { value: "  value" } });
+    expect(field).toHaveValue("value");
+  }
+});
+
+it("preserves repeated spaces while editing and collapses them on submit", () => {
+  vi.stubGlobal("matchMedia", vi.fn().mockReturnValue({ matches: true }));
+  vi.mocked(emailjs.sendForm).mockReturnValue(new Promise(() => {}));
+  render(<ContactForm />);
+
+  const name = screen.getByRole("textbox", { name: "Name" });
+  const email = screen.getByRole("textbox", { name: "Email" });
+  const subject = screen.getByRole("textbox", { name: "Subject" });
+  const message = screen.getByRole("textbox", { name: "Message" });
+  fireEvent.change(name, { target: { value: "First   Last" } });
+  fireEvent.change(email, { target: { value: "first@example.com" } });
+  fireEvent.change(subject, { target: { value: "Hello   there" } });
+  fireEvent.change(message, { target: { value: "Hello" } });
+
+  expect(name).toHaveValue("First   Last");
+  expect(subject).toHaveValue("Hello   there");
+  const form = name.closest("form");
+  expect(form).not.toBeNull();
+  if (!form) throw new Error("Contact form was not found.");
+  Object.defineProperty(form, "contact_number", {
+    configurable: true,
+    value: form.elements.namedItem("contact_number"),
+  });
+
+  fireEvent.submit(form);
+
+  expect(name).toHaveValue("First Last");
+  expect(subject).toHaveValue("Hello there");
+  expect(emailjs.sendForm).toHaveBeenCalledOnce();
+  expect(vi.mocked(emailjs.sendForm).mock.lastCall?.[2]).toBe(form);
+});
+
 it("keeps an unavailable Submit focusable and blocks keyboard and form submission", async () => {
   vi.stubGlobal("matchMedia", vi.fn().mockReturnValue({ matches: true }));
   vi.mocked(emailjs.sendForm).mockClear();

@@ -120,6 +120,10 @@ export enum ImpactKey {
 
 export const animationControls = {
   hero: {
+    powerSwitch: {
+      TIMEOUT_MS: 500,
+      ANIMATION_DELAY_MS: 500,
+    },
     title: {
       LETTER_DELAY: 90,
       BOOT_PHASE_MS: 2700,
@@ -134,9 +138,9 @@ export const animationControls = {
   },
   about: {
     typeBox: {
+      INITIAL_IDLE_MS: 2500,
       LETTER_DELAY_MS: 45,
       LINE_PAUSE_MS: 650,
-      INITIAL_IDLE_MS: 3500,
       CURSOR_BLINK_MS: 550,
       REDUCED_MOTION_LINE_PAUSE_MS: 300,
       HEIGHT_TRANSITION_MS: 280,

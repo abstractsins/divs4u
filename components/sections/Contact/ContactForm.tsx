@@ -107,7 +107,26 @@ export default function ContactForm() {
     e.preventDefault();
     if (isSubmitDisabled) return;
 
-    const v = validate(formState);
+    const submittedForm = {
+      ...formState,
+      name: formState.name.replace(/ {2,}/g, " "),
+      subject: formState.subject.replace(/ {2,}/g, " "),
+    };
+    setFormState(submittedForm);
+
+    const form = formRef.current;
+    if (form) {
+      const nameField = form.elements.namedItem("name");
+      const subjectField = form.elements.namedItem("subject");
+      if (nameField instanceof HTMLInputElement) {
+        nameField.value = submittedForm.name;
+      }
+      if (subjectField instanceof HTMLInputElement) {
+        subjectField.value = submittedForm.subject;
+      }
+    }
+
+    const v = validate(submittedForm);
 
     const ok = Object.values(v).every(Boolean);
     if (!ok) {
@@ -361,7 +380,10 @@ export default function ContactForm() {
                 value={formState.name}
                 className={styles.contactField}
                 onChange={(e) =>
-                  setFormState((prev) => ({ ...prev, name: e.target.value }))
+                  setFormState((prev) => ({
+                    ...prev,
+                    name: e.target.value.trimStart(),
+                  }))
                 }
               />
             </div>
@@ -436,7 +458,10 @@ export default function ContactForm() {
                 placeholder="Optional"
                 className={styles.contactField}
                 onChange={(e) =>
-                  setFormState((prev) => ({ ...prev, subject: e.target.value }))
+                  setFormState((prev) => ({
+                    ...prev,
+                    subject: e.target.value.trimStart(),
+                  }))
                 }
               />
             </div>
@@ -472,7 +497,10 @@ export default function ContactForm() {
                 className={`${styles.contactField} ${styles.message}`}
                 placeholder="300 character limit"
                 onChange={(e) =>
-                  setFormState((prev) => ({ ...prev, message: e.target.value }))
+                  setFormState((prev) => ({
+                    ...prev,
+                    message: e.target.value.trimStart(),
+                  }))
                 }
               />
             </div>

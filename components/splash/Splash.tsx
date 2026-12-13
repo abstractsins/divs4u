@@ -1,13 +1,17 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import BootName from "./BootName";
 import SplashSubTitles from "./SplashSubTitles";
 import PowerToggle from "./PowerToggle";
 import styles from "./Splash.module.css";
 import InstructionTitle from "./InstructionTitle";
 
-import { getFirstMainContentSectionId, Sections } from "@/constants";
+import {
+  animationControls,
+  getFirstMainContentSectionId,
+  Sections,
+} from "@/constants";
 import { navigateToSection } from "@/utils/sectionNavigation";
 // import { useRouter } from 'next/router';
 
@@ -17,15 +21,27 @@ export default function Splash() {
   const [isToggled, setToggle] = useState(false);
   const [hasBooted, setHasBooted] = useState(false);
 
-  const handleToggle = () => {
-    setToggle((p) => !p);
-    setTimeout(() => {
-      setPower((prev) => {
-        const next = !prev;
-        if (next) setHasBooted(true);
-        return next;
-      });
+  const autoToggleTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const powerTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const toggleTargetRef = useRef(false);
+
+  const setSwitch = useCallback((on: boolean) => {
+    toggleTargetRef.current = on;
+    setToggle(on);
+    if (powerTimerRef.current !== null) clearTimeout(powerTimerRef.current);
+    powerTimerRef.current = setTimeout(() => {
+      setPower(on);
+      if (on) setHasBooted(true);
+      powerTimerRef.current = null;
     }, 500);
+  }, []);
+
+  const handleToggle = () => {
+    if (autoToggleTimerRef.current !== null) {
+      clearTimeout(autoToggleTimerRef.current);
+      autoToggleTimerRef.current = null;
+    }
+    setSwitch(!toggleTargetRef.current);
   };
 
   const continueToFirstSection = useCallback(() => {
@@ -35,6 +51,18 @@ export default function Splash() {
     navigateToSection(firstSectionId);
   }, []);
 
+  useEffect(() => {
+    autoToggleTimerRef.current = setTimeout(() => {
+      autoToggleTimerRef.current = null;
+      setSwitch(true);
+    }, animationControls.hero.powerSwitch.TIMEOUT_MS);
+
+    return () => {
+      if (autoToggleTimerRef.current !== null)
+        clearTimeout(autoToggleTimerRef.current);
+      if (powerTimerRef.current !== null) clearTimeout(powerTimerRef.current);
+    };
+  }, [setSwitch]);
   // Fade scanlines with scroll, and also fade to 0 when power is off
   useEffect(() => {
     const update = () => {
